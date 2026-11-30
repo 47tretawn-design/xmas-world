@@ -49,7 +49,8 @@ var TRACKS=[
 {album:"Party Around the World",title:"Ibiza Sunrise",file:M+'048.mp3'},
 {album:"Party Around the World",title:"Ibiza Nights",file:M+'049.mp3'},
 {album:"Party Around the World",title:"Detty December Christmas (NEW)",file:M+'050.mp3'},
-{album:"Party Around the World",title:"Bandra Wali Christmas (NEW)",file:M+'051.mp3'}
+{album:"Party Around the World",title:"Bandra Wali Christmas (NEW)",file:M+'051.mp3'},
+{album:"Party Around the World",title:"Patel Bolo Christmas (Jalsa Karo) (NEW)",file:M+'052.mp3'}
 ];
 
 // Site-wide music player: one audio element that lives outside the page content,
