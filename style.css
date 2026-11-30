@@ -100,3 +100,20 @@ body.menu-open #navshade{display:block;position:fixed;inset:0;z-index:39;backgro
 .gl{list-style:none;padding:0;margin:0}.gl li{margin:8px 0}.gl a{color:#ffd166;text-decoration:none;font-weight:bold}.disc{text-align:center;font-size:.85rem;opacity:.75;margin-top:24px}
 
 .seo-text{max-width:760px;margin:28px auto 0;padding:0 16px;line-height:1.6;opacity:.92}.seo-text h2{font-size:1.25rem;margin-bottom:8px;color:#ffd166}.seo-text p{margin-bottom:10px}
+
+/* World festivals */
+.fest{background:radial-gradient(circle at top,var(--fh),#0b1d2e)}
+.festhero{text-align:center;padding-bottom:10px;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--fh) 55%,transparent),transparent 70%);max-width:none}
+.festhero .fe{font-size:4rem;line-height:1}
+.fdate{font-size:1.25rem;color:#fff;font-weight:bold}
+.ffaith{opacity:.8}
+#fcount{display:inline-block;margin-top:14px;color:#ffd166;font-weight:bold;font-size:1.1rem}
+#fcount:empty{display:none}
+.greets{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.greet{background:#14324a;border:1px solid #2a5a7a;color:#fff;border-radius:999px;padding:10px 16px;font:1rem Georgia,serif;cursor:pointer;position:relative;z-index:2}
+.greet span{color:#ffd166;font-weight:bold;margin-left:6px;font-size:.85rem}
+.ftile{border-top:4px solid var(--fh)}
+.ftile .ff{opacity:.6}
+.ftile .fd{color:#ffd166;opacity:1;font-weight:bold}
+.ftile.now{border-color:#ffd166;box-shadow:0 0 0 2px #ffd166}
+.ftile.past{opacity:.55}

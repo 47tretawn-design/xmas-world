@@ -160,7 +160,7 @@ d.innerHTML='<video controls playsinline preload="none" poster="'+V+c[0]+'.jpg" 
 })();
 document.getElementById('share').onclick=function(){var d={title:'Xmas-world.com',text:'🎄 Christmas & New Year around the world',url:'https://www.xmas-world.com/'};
 if(navigator.share){navigator.share(d).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url),'_blank')}};
-for(var i=0,n=innerWidth<600?22:40;i<n;i++){var s=document.createElement('div');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(6+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';s.style.fontSize=(8+Math.random()*14)+'px';s.style.opacity=(0.15+Math.random()*0.45).toFixed(2);document.body.appendChild(s);}
+if(!document.body.dataset.nosnow)for(var i=0,n=innerWidth<600?22:40;i<n;i++){var s=document.createElement('div');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(6+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';s.style.fontSize=(8+Math.random()*14)+'px';s.style.opacity=(0.15+Math.random()*0.45).toFixed(2);document.body.appendChild(s);}
 (function(){var p=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('nav a').forEach(function(a){if(a.getAttribute('href')===p)a.classList.add('on')});
 var R={music:'music.html',comedy:'comedy.html',fireworks:'fireworks.html',world:'world.html',highstreet:'shop.html',luxury:'shop.html#luxury',windows:'shop.html#windows'},h=location.hash.slice(1);
 if((p==='index.html')&&R[h])location.replace(R[h]);})();
@@ -172,3 +172,10 @@ if(!XW.bar.parentNode)document.body.appendChild(XW.bar);XW.ui();
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('#menubtn')){document.body.classList.toggle('menu-open');return;}if(t.id==='navshade'||t.closest('nav a'))document.body.classList.remove('menu-open');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.body.classList.remove('menu-open');});
 init();
+
+// World festivals: countdowns, greeting share buttons, upcoming-first ordering on the hub
+(function(){function days(iso){var p=iso.split('-'),d=new Date(+p[0],p[1]-1,+p[2]),n=new Date();n.setHours(0,0,0,0);return Math.round((d-n)/864e5);}
+var fc=document.getElementById('fcount');if(fc){var d=days(fc.dataset.date);fc.textContent=d>1?d+' days to go':d===1?'Tomorrow!':d>-8?'Happening now – celebrate with us!':'';}
+document.querySelectorAll('.greet').forEach(function(b){b.onclick=function(){var t=b.dataset.g+' 💛 '+location.href;if(navigator.share){navigator.share({text:b.dataset.g,url:location.href}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}}});
+var hub=document.querySelector('.fests');if(hub){var ts=[].slice.call(hub.children);ts.forEach(function(t){var d=days(t.dataset.date);t.dataset.d=d;if(d<-8)t.classList.add('past');else if(d<=0)t.classList.add('now');else{var s=document.createElement('small');s.className='fd';s.textContent=d+' days to go';t.appendChild(s);}});
+ts.sort(function(a,b){var x=+a.dataset.d,y=+b.dataset.d;if(x<-8)x+=1e5;if(y<-8)y+=1e5;return x-y}).forEach(function(t){hub.appendChild(t)});}})();
