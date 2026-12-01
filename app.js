@@ -107,6 +107,9 @@ c.onclick=function(){XW.play(i)};g.appendChild(c);});XW.ui();})();}
 if(document.getElementById('sotd')){(function(){var day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),m=new Date().getMonth(),xm=TRACKS.filter(function(t){return t.album==='Xmas Hits'}),pool=(m===11&&new Date().getDate()<=26)||m===10?xm:TRACKS,pick=pool[day%pool.length],pi=TRACKS.indexOf(pick),sb=document.getElementById('sotd');
 sb.dataset.i=pi;sb.hidden=false;sb.onclick=function(){if(XW.i===pi)XW.toggle();else XW.play(pi);};XW.ui();XW.autostart(pi);})();}
 var Q=function(x){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x)};
+var AMZ=function(q){return 'https://www.amazon.co.uk/s?tag=xmasworld04-21&k='+encodeURIComponent(q).replace(/%20/g,'+')};
+var AMZB=["Nike","Apple","Burberry","Guerlain","Ralph Lauren","Ladurée","Fortnum & Mason","Liberty","Hamleys","Uniqlo","Sephora"];
+var AMZC={"London":"london gifts souvenirs","New York":"new york gifts","Paris":"paris gifts for her","Tokyo":"japanese gifts","Dubai":"arabian oud perfume gift set","Milan":"italian christmas gifts panettone","Beverly Hills":"luxury gifts for her"};
 var STREETS=[
 ["Bond Street","London",[["Louis Vuitton","https://www.louisvuitton.com"],["Chanel","https://www.chanel.com"],["Dior","https://www.dior.com"],["Cartier","https://www.cartier.com"],["Tiffany & Co.","https://www.tiffany.co.uk"],["Hermès","https://www.hermes.com"],["Gucci","https://www.gucci.com"],["Prada","https://www.prada.com"],["Burberry","https://www.burberry.com"],["Sotheby's","https://www.sothebys.com"]]],
 ["Oxford Street","London",[["Selfridges","https://www.selfridges.com"],["John Lewis","https://www.johnlewis.com"],["Primark","https://www.primark.com"],["Nike","https://www.nike.com"],["Zara","https://www.zara.com"],["H&M","https://www.hm.com"],["Uniqlo","https://www.uniqlo.com"],["HMV","https://hmv.com"],["Boots","https://www.boots.com"]]],
@@ -117,8 +120,8 @@ var STREETS=[
 ];
 function streetPicker(barId,boxId,DATA){var bar=document.getElementById(barId),box=document.getElementById(boxId);
 function show(i){var st=DATA[i];bar.querySelectorAll('.chip').forEach(function(c,j){c.classList.toggle('on',i===j)});
-var h='<div class="sthead"><h3>'+st[0]+'</h3><p>'+st[1]+' · <a href="'+Q(st[0]+', '+st[1])+'" target="_blank" rel="noopener">🗺️ Walk it</a><a href="https://www.youtube.com/results?search_query='+encodeURIComponent(st[0]+' '+st[1]+' Christmas walk')+'" target="_blank" rel="noopener">▶ Watch</a></p></div><div class="shops">';
-st[2].forEach(function(sh){var area=st[0].split(' & ')[0];h+='<div class="shop"><a href="'+(sh[1]||Q(sh[0]+', '+st[1]))+'" target="_blank" rel="noopener">'+sh[0]+'</a></div>'});
+var h='<div class="sthead"><h3>'+st[0]+'</h3><p>'+st[1]+' · <a href="'+Q(st[0]+', '+st[1])+'" target="_blank" rel="noopener">🗺️ Walk it</a><a href="https://www.youtube.com/results?search_query='+encodeURIComponent(st[0]+' '+st[1]+' Christmas walk')+'" target="_blank" rel="noopener">▶ Watch</a><a href="'+AMZ((AMZC[st[1]]||st[1]+' gifts'))+'" target="_blank" rel="sponsored noopener">🎁 '+st[1]+' gift ideas</a></p></div><div class="shops">';
+st[2].forEach(function(sh){var area=st[0].split(' & ')[0];h+='<div class="shop"><a href="'+(sh[1]||Q(sh[0]+', '+st[1]))+'" target="_blank" rel="noopener">'+sh[0]+'</a>'+(AMZB.indexOf(sh[0])>-1?'<a class="amz" href="'+AMZ(sh[0]+' gifts')+'" target="_blank" rel="sponsored noopener" title="'+sh[0]+' gifts on Amazon">🎁</a>':'')+'</div>'});
 box.innerHTML=h+'</div>';}
 DATA.forEach(function(st,i){var b=document.createElement('button');b.className='chip';b.textContent=st[0];b.onclick=function(){show(i)};bar.appendChild(b)});show(0);}
 if(document.getElementById('streets'))streetPicker('streets','street',STREETS);

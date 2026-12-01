@@ -117,3 +117,5 @@ body.menu-open #navshade{display:block;position:fixed;inset:0;z-index:39;backgro
 .ftile .fd{color:#ffd166;opacity:1;font-weight:bold}
 .ftile.now{border-color:#ffd166;box-shadow:0 0 0 2px #ffd166}
 .ftile.past{opacity:.55}
+
+.shop a.amz{font-size:1.05rem;text-decoration:none}.sthead p a{margin-left:10px}
