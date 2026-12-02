@@ -1,0 +1,19 @@
+FESTIVAL POST CAPTIONS (made 2 Dec 2026 for the mid-Jan festival posting)
+Replace NAME with the name in the file. Name videos: post in the order of each *_order.txt; when people comment real names, render theirs with tools/render_festival_names.py and put them at the front of the order file.
+
+== Eid name videos (eidname_*.mp4) — post during Ramadan, ~15 Feb – 9 Mar 2027
+Eid Mubarak, NAME! 🌙✨ Is YOUR name next? Comment it below and we'll make your Eid greeting. More at xmas-world.com/festivals
+#EidMubarak #Eid2027 #EidAlFitr #Ramadan2027 #RamadanMubarak #NameVideo
+
+== Valentine's name videos (valname_*.mp4) — post ~24 Jan – 14 Feb 2027
+Happy Valentine's, NAME! 💖 Is YOUR name next? Comment your name (or your partner's) below. xmas-world.com/festivals
+#ValentinesDay #Valentines2027 #ValentinesGift #NameVideo #Love
+
+== Lunar New Year name videos (lnyname_*.mp4) — post ~16 Jan – 6 Feb 2027
+Happy Lunar New Year, NAME! 🧧🏮 Is YOUR name next? Comment below for your lucky greeting. xmas-world.com/festivals
+#LunarNewYear #LunarNewYear2027 #ChineseNewYear #RedEnvelope #NameVideo
+
+== Swipe sets (5 photos each: <set>_1.jpg … _5.jpg; TikTok: post the <set>_swipe.mp4 slideshow, which has music)
+lny  — 5 Lunar New Year traditions 🧧 Which one does your family do? Lunar New Year is 6 Feb 2027. #LunarNewYear #ChineseNewYear #LunarNewYear2027 #Traditions
+val  — 5 Valentine's ideas that aren't just roses 💌 Save this for February. #ValentinesDay #ValentinesIdeas #GiftIdeas #Valentines2027
+ram  — Ramadan: 5 kind things to know 🌙 Ramadan begins around 7–8 Feb 2027 (moon sighting). Ramadan Mubarak to everyone fasting. #Ramadan #Ramadan2027 #RamadanMubarak #Iftar #Suhoor

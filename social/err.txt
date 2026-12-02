@@ -1,0 +1,1 @@
+gh: Write access to this GitHub API path is not permitted through this proxy. To change files or add a branch, commit and `git push` instead, where your instructions allow it. If the push is refused, go by that refusal. (HTTP 403)
