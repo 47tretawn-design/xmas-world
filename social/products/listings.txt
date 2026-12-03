@@ -1,0 +1,25 @@
+XMAS-WORLD FESTIVAL MUGS (Printful 11oz white mug, print files 2700x1050 @300dpi)
+Upload each design in Printful > Stores > (Etsy XmasWorldUK / eBay Xmas-world) > Add product > Mugs > White Glossy Mug 11oz.
+Price: £9.99 (same as the language mugs). Never put website or social links in eBay listings.
+
+1) val_couple_mug_sample.png -> PERSONALISED VALENTINE'S COUPLE MUG
+   Etsy personalisation: ON, required. Prompt: "Your two names, e.g. Ravi & Priya (max 20 characters)".
+   (Claude makes each buyer's print file from tools in this folder; Printful order is then edited with that file.)
+   Title: Personalised Valentine's Mug with Couple Names, Custom Name Couple Mug, Valentine's Day Gift for Him or Her, Anniversary Mug 2027
+   Tags: valentines mug, couple mug, personalised mug, custom name mug, valentines gift, gift for her, gift for him, anniversary gift, couple gift, love mug, valentines 2027, his and hers, name mug
+
+2) val_bemyvalentine_mug.png -> BE MY VALENTINE MUG (no personalisation, fully automatic via Printful)
+   Title: Be My Valentine Mug, Valentine's Day Gift, Cute Heart Coffee Mug, Gift for Girlfriend Boyfriend, XOXO 14 February Mug
+   Tags: be my valentine, valentines mug, heart mug, valentines gift, gift for her, gift for him, xoxo mug, cute mug, love mug, coffee mug, galentines, valentines 2027, couples gift
+
+3) eid_name_mug_sample.png -> PERSONALISED EID MUBARAK NAME MUG
+   Etsy personalisation: ON, required. Prompt: "Name for the mug (max 14 characters)".
+   Title: Personalised Eid Mubarak Mug with Name, Custom Name Eid Gift, Eid al-Fitr Present, Ramadan Gift for Family, Islamic Lantern Mug
+   Tags: eid mubarak, eid gift, eid mug, personalised eid, ramadan gift, eid al fitr, muslim gift, islamic gift, name mug, custom mug, eid present, ramadan mubarak, family gift
+
+4) eid_mubarak_mug.png -> EID MUBARAK MUG (no personalisation, fully automatic)
+   Title: Eid Mubarak Mug, Eid Gift, Ramadan Gift, Lantern and Crescent Moon Coffee Mug, Eid al-Fitr Present for Family and Friends
+   Tags: eid mubarak, eid gift, eid mug, ramadan gift, eid al fitr, muslim gift, islamic gift, crescent moon, lantern mug, coffee mug, eid present, ramadan mubarak, family gift
+
+Description (all): Printed to order on a white glossy 11oz ceramic mug, design on both sides. Dishwasher and microwave safe. Made by Xmas-world, London.
+Order by: Valentine's - 5 Feb for UK delivery; Eid - 1 Mar.
