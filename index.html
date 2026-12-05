@@ -41,10 +41,10 @@
 </div>
 <button id="sotd" class="sotd" hidden></button>
 <div id="promo-banner" hidden style="max-width:760px;margin:14px auto 0;padding:12px 16px;border-radius:14px;background:#d4af37;color:#111;font-weight:700;text-align:center"></div>
-<script>/* promo banner: giveaway 4-13 Dec, 12 Days of Deals 13-24 Dec 2026 (UK dates) */(function(){try{
+<script>/* promo banner: Deal of the Day 6-12 Dec, 12 Days of Deals 13-24 Dec 2026 (UK dates) */(function(){try{
 var d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/London'})),y=d.getFullYear(),m=d.getMonth(),day=d.getDate(),b=document.getElementById('promo-banner');if(!b||y!==2026||m!==11)return;
-var E='https://xmasworlduk.etsy.com',D={13:['Personalised Christmas cards','99p (was £1.99)'],14:['Personalised phone wallpapers','75p (was £1.49)'],15:['Personalised Santa video','£1.99 (was £2.99)'],16:['Christmas mugs in your language','£8.49 (was £9.99)'],17:['Personalised gift labels','99p (was £1.49)'],18:['Christmas card bundles','25% off'],19:['Christmas jumpers','6% off'],20:['Orthodox Christmas cards &amp; labels','40% off'],21:['Baby\'s First Christmas ornament','10% off'],22:['Personalised Christmas cards','99p (was £1.99)'],23:['Santa video + phone wallpapers','up to 50% off'],24:['All digital gifts – instant download','30% off']};
-if(D[day]){b.innerHTML='🎄 12 Days of Xmas-world Deals – Day '+(day-12)+': '+D[day][0]+' – '+D[day][1]+' today only! <a href="'+E+'" target="_blank" rel="noopener" style="color:#7a0000">Shop now →</a>';b.hidden=false;}
+var E='https://xmasworlduk.etsy.com',D={6:['Christmas mugs in your language','£8.49 (was £9.99)'],8:['Baby\'s First Christmas ornament','10% off'],13:['Personalised Christmas cards','99p (was £1.99)'],14:['Personalised phone wallpapers','75p (was £1.49)'],15:['Personalised Santa video','£1.99 (was £2.99)'],16:['Christmas mugs in your language','£8.49 (was £9.99)'],17:['Personalised gift labels','99p (was £1.49)'],18:['Christmas card bundles','25% off'],19:['Christmas jumpers','6% off'],20:['Orthodox Christmas cards &amp; labels','40% off'],21:['Baby\'s First Christmas ornament','10% off'],22:['Personalised Christmas cards','99p (was £1.99)'],23:['Santa video + phone wallpapers','up to 50% off'],24:['All digital gifts – instant download','30% off']};
+if(D[day]){b.innerHTML=(day>=13?'🎄 12 Days of Xmas-world Deals – Day '+(day-12)+': ':'🎄 Deal of the Day: ')+D[day][0]+' – '+D[day][1]+' today only! <a href="'+E+'" target="_blank" rel="noopener" style="color:#7a0000">Shop now →</a>';b.hidden=false;}
 else if(day>=4&&day<=13){b.innerHTML='🎁 GIVEAWAY: win personalised Christmas cards + a song – ends Sun 13 Dec. <a href="giveaway.html" style="color:#7a0000">How to enter →</a>';b.hidden=false;}
 }catch(e){}})();</script>
 </header>
