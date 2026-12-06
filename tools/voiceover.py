@@ -1,7 +1,7 @@
 """Make a voiced video: ElevenLabs voice (key in /srv/etsylister/elevenlabs_key.txt) + music bed + video.
 usage: voiceover.py <video_url> <script_txt_path> <music_url> <out.mp4>
 """
-import sys, json, subprocess, urllib.request
+import os, sys, json, subprocess, urllib.request
 VOICE = 'gh4IalKteKlrMHVyXnOg'
 key = open('/srv/etsylister/elevenlabs_key.txt').read().strip()
 video_url, script_path, music_url, out = sys.argv[1:5]
@@ -16,8 +16,10 @@ def dl(u, p):
 REUSE = len(sys.argv) > 5 and sys.argv[5] == 'reuse'  # reuse /tmp/vo.mp3 instead of paying for new speech
 if not REUSE:
   req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128',
-                             data=json.dumps({'text': text, 'model_id': 'eleven_multilingual_v2',
-                                              'voice_settings': {'stability': 0.5, 'similarity_boost': 0.85, 'style': 0.25}}).encode(),
+                             data=json.dumps({'text': text, 'model_id': os.environ.get('VO_MODEL', 'eleven_multilingual_v2'),
+                                              'voice_settings': {'stability': float(os.environ.get('VO_STAB', 0.35)), 'similarity_boost': 0.85,
+                                                                 'style': float(os.environ.get('VO_STYLE', 0.55)), 'speed': float(os.environ.get('VO_SPEED', 1.08)),
+                                                                 'use_speaker_boost': True}}).encode(),
                              headers={'xi-api-key': key, 'Content-Type': 'application/json'})
   open('/tmp/vo.mp3', 'wb').write(urllib.request.urlopen(req).read())
 dl(video_url, '/tmp/vo_in.mp4'); dl(music_url, '/tmp/vo_music.mp3')
