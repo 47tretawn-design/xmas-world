@@ -5,6 +5,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 FF = '/usr/local/bin/ffmpeg'
 W = '/dev/shm/st2'; os.makedirs(W, exist_ok=True)
 old = json.load(open('/tmp/th/meta.json'))
+try: prev = json.load(open(W + '/info.json'))
+except Exception: prev = {}
+old.update({'IMG_' + k: 1 for k in prev})
 ks = sorted(k for k in sheets.keys() if k[len(sheets.P):].split('.')[0] not in old)
 f = ImageFont.truetype('/opt/santa/Poppins-Bold.ttf', 20)
 tiles = []; info = {}
@@ -38,11 +41,11 @@ for k in ks:
             d = ImageDraw.Draw(c); d.rectangle([0, 0, 72, 26], fill='black'); d.text((3, 0), lab, font=f, fill='yellow'); tiles.append(c)
         except Exception: pass
     os.remove(src)
-json.dump(info, open(W + '/info.json', 'w'))
+prev.update(info); json.dump(prev, open(W + '/info.json', 'w'))
 cols = 10
 for i in range(0, len(tiles), 40):
     part = tiles[i:i + 40]; rows = (len(part) + cols - 1) // cols
     S = Image.new('RGB', (cols * 200, rows * 200), 'gray')
     for j, t in enumerate(part): S.paste(t, ((j % cols) * 200, (j // cols) * 200))
-    S.save(f'{W}/sheet{i // 40}.jpg', quality=72)
+    S.save(f'{W}/new{i // 40}.jpg', quality=72)
 print(json.dumps(info)); print(len(tiles))
