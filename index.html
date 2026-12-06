@@ -40,6 +40,8 @@
 <a class="btn" style="background:#1DB954;color:#fff" href="https://distrokid.com/hyperfollow/xmasworld/ibiza-anthems-for-xmas" target="_blank" rel="noopener">🎧 Pre-save Ibiza Anthems on Spotify</a>
 </div>
 <button id="sotd" class="sotd" hidden></button>
+<div id="season-greeting" style="max-width:760px;margin:14px auto 0;padding:14px 18px;border-radius:14px;border:1px solid #d4af37;text-align:center;line-height:1.5">🎄 <strong>Wishing you a wonderful Christmas and a happy New Year!</strong> Thank you for being part of Xmas-world. We can't wait to share more with you in 2027 – keep an eye on this page for special offers and unique ornaments and souvenirs from around the globe. ✨</div>
+<script>/* season greeting: show until 6 Jan 2027 (UK) */(function(){try{var d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/London'}));if(d>new Date(2027,0,6,23,59))document.getElementById('season-greeting').remove();}catch(e){}})();</script>
 <div id="promo-banner" hidden style="max-width:760px;margin:14px auto 0;padding:12px 16px;border-radius:14px;background:#d4af37;color:#111;font-weight:700;text-align:center"></div>
 <script>/* promo banner: Deal of the Day 6-12 Dec, 12 Days of Deals 13-24 Dec 2026 (UK dates) */(function(){try{
 var d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/London'})),y=d.getFullYear(),m=d.getMonth(),day=d.getDate(),b=document.getElementById('promo-banner');if(!b||y!==2026||m!==11)return;
