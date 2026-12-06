@@ -63,7 +63,7 @@ PROD = {
    desc='A real photo of the famous angel lights over Regent Street, taken on Christmas shopping day, 5 December 2026, printed as an A4 (21 x 30 cm) matte art print.\n\nShot by us on the day the street was closed for the Christmas parade. A keepsake for anyone who loves London at Christmas or could not be there this year.\n\nPrinted on thick enhanced matte paper. Frame not included. Made to order and dispatched within a few days.'),
  'card': dict(pid=568, vid=14458, place='front', area=(1546, 2146), price=3.99, tax=['Greeting Cards', 'Christmas Cards'],
    title='London Christmas Card, Regent Street Angel Lights Photo Card, Merry Christmas from London, 5x7 Christmas Card, West End Christmas',
-   tags=['london christmas card', 'regent street', 'christmas card', 'angel lights', 'merry christmas', 'from london', 'london card', 'west end', 'christmas 2026', 'photo card', 'uk christmas card', 'london gift', 'xmas card'],
+   tags=['london xmas card', 'regent street', 'christmas card', 'angel lights', 'merry christmas', 'from london', 'london card', 'west end', 'christmas 2026', 'photo card', 'uk christmas card', 'london gift', 'xmas card'],
    desc='Merry Christmas from London. A real photo of the Regent Street angel lights, taken by us on 5 December 2026, on a 5x7 inch folded greeting card with envelope. Blank inside for your own message.\n\nMade to order and dispatched within a few days.'),
  'ornament': dict(pid=881, vid=22782, place='front', area=(954, 954), price=14.99, tax=['Ornaments', 'Christmas Ornaments'],
    title='London Christmas Ornament 2026, Regent Street Angel Lights Ceramic Bauble, London Souvenir Tree Decoration, Christmas in London Keepsake',
@@ -106,7 +106,7 @@ def list_all(only=None):
         try: tax = app.find_taxonomy(d, p['tax'])
         except Exception: tax = app.find_taxonomy(d, ['Mugs'])
         form = {'quantity': 999, 'title': p['title'], 'description': p['desc'], 'price': p['price'], 'who_made': 'i_did', 'when_made': 'made_to_order',
-                'taxonomy_id': tax, 'is_supply': 'false', 'type': 'physical', 'tags': ','.join(p['tags']),
+                'taxonomy_id': tax, 'is_supply': 'false', 'type': 'physical', 'tags': ','.join(t for t in p['tags'] if len(t) <= 20),
                 'shipping_profile_id': 321455078615, 'readiness_state_id': 1539295702719}
         if d.get('rp'): form['return_policy_id'] = d['rp']
         lid = ok(app.call(d, 'POST', f'/shops/{shop}/listings', data=form), 'create ' + k).json()['listing_id']
