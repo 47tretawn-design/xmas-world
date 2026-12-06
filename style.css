@@ -119,3 +119,8 @@ body.menu-open #navshade{display:block;position:fixed;inset:0;z-index:39;backgro
 .ftile.past{opacity:.55}
 
 .shop a.amz{font-size:1.05rem;text-decoration:none}.sthead p a{margin-left:10px}
+.ourvid{margin:0 auto 16px;max-width:320px;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.ourvid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.ourvid figcaption{padding:8px 12px;font-size:.9rem;text-align:center;background:#0b1a12;color:#fff}
+.ourvids{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:20px}
+.ourvids .ourvid{flex:1 1 240px;max-width:300px;margin:0}
