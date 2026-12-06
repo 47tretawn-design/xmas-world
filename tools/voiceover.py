@@ -22,10 +22,13 @@ dl(video_url, '/tmp/vo_in.mp4'); dl(music_url, '/tmp/vo_music.mp3')
 dur = lambda p: float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
 vd, ad = dur('/tmp/vo_in.mp4'), dur('/tmp/vo.mp3')
 total = max(vd, ad + 1.0)
-# loop video if the voice is longer; voice starts at 0.4 s; music ducked under voice, fades out at end
-subprocess.run([FF, '-v', 'error', '-y', '-stream_loop', '-1', '-i', '/tmp/vo_in.mp4', '-i', '/tmp/vo.mp3', '-i', '/tmp/vo_music.mp3',
+# if the voice is longer, slow the video slightly to fit (up to ~20%), else loop; voice starts at 0.4 s; quiet music bed fades out
+stretch = total / vd
+vin = ['-i', '/tmp/vo_in.mp4'] if stretch <= 1.2 else ['-stream_loop', '-1', '-i', '/tmp/vo_in.mp4']
+vf = f'[0:v]setpts=PTS*{stretch:.4f}[vv];' if 1 < stretch <= 1.2 else '[0:v]null[vv];'
+subprocess.run([FF, '-v', 'error', '-y', *vin, '-i', '/tmp/vo.mp3', '-i', '/tmp/vo_music.mp3',
                 '-filter_complex',
-                f'[1:a]adelay=400|400,volume=1.0[v];[2:a]volume=0.13,afade=t=out:st={total-1.5:.2f}:d=1.5[m];[v][m]amix=inputs=2:duration=longest:normalize=0,atrim=0:{total:.2f}[a]',
-                '-map', '0:v', '-map', '[a]', '-t', f'{total:.2f}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
+                vf + f'[1:a]adelay=400|400,volume=1.0[v];[2:a]volume=0.13,afade=t=out:st={total-1.5:.2f}:d=1.5[m];[v][m]amix=inputs=2:duration=longest:normalize=0,atrim=0:{total:.2f}[a]',
+                '-map', '[vv]', '-map', '[a]', '-r', '30', '-t', f'{total:.2f}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
                 '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out], check=True)
 print(json.dumps({'video_s': vd, 'voice_s': ad, 'out_s': total, 'out': out}))
