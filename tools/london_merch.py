@@ -25,7 +25,7 @@ def up(path, key):
     s3.upload_file(path, c['bucket'], key, ExtraArgs={'ContentType': 'image/png'}); return c['cdn'] + '/' + key
 
 def designs():
-    ang = img('0923a'); oxf = img('0930a'); gar = img('0847a')
+    ang = img('0923a'); oxf = img('0916a'); gar = img('0847a')
     out = {}
     # poster A4 portrait 2480x3544: photo top, cream band with title
     p = Image.new('RGB', (2480, 3544), CREAM)
@@ -39,14 +39,14 @@ def designs():
     # card 5x7 front 1546x2146
     cd = Image.new('RGB', (1546, 2146), CREAM)
     cd.paste(ang.crop((0, 0, 1080, 1000)).resize((1426, 1320), Image.LANCZOS), (60, 60)); d = ImageDraw.Draw(cd)
-    ctext(d, 1470, 'Merry Christmas', SERIF(170), RED, 1546)
+    ctext(d, 1480, 'Merry Christmas', SERIF(138), RED, 1546)
     ctext(d, 1700, 'from London', SANS(100), (60, 60, 60), 1546)
     ctext(d, 1880, 'Regent Street · 2026', SANS(60), GOLD, 1546)
     cd.save(W + '/card.png'); out['card'] = up(W + '/card.png', 'merch/london/card_front.png')
     # ornament circle 954x954
     o = ang.crop((0, 0, 1080, 1080)).resize((954, 954), Image.LANCZOS); d = ImageDraw.Draw(o)
-    d.rectangle([0, 700, 954, 830], fill=(150, 20, 32))
-    ctext(d, 712, 'LONDON 2026', SANS(84), (255, 255, 255), 954)
+    d.rectangle([0, 760, 954, 954], fill=(150, 20, 32))
+    ctext(d, 775, 'LONDON 2026', SANS(84), (255, 255, 255), 954)
     o.save(W + '/ornament.png'); out['ornament'] = up(W + '/ornament.png', 'merch/london/ornament.png')
     # mug 2700x1050: three photo panels + red band
     m = Image.new('RGB', (2700, 1050), RED)
@@ -70,9 +70,9 @@ PROD = {
    tags=['london ornament', 'christmas ornament', 'regent street', 'london souvenir', 'angel lights', 'ceramic ornament', 'london 2026', 'tree decoration', 'london keepsake', 'christmas bauble', 'london gift', 'west end', 'travel ornament'],
    desc='A round ceramic Christmas ornament with our own photo of the Regent Street angel lights, London, Christmas 2026. Comes with a gold ribbon for hanging.\n\nA lovely dated keepsake of a London Christmas. Made to order and dispatched within a few days.'),
  'mug': dict(pid=19, vid=1320, place='default', area=(2700, 1050), price=15.99, tax=['Mugs'],
-   title='London Christmas Mug 2026, Regent Street and Oxford Street Christmas Lights Photo Mug, London Souvenir Gift, 11oz Ceramic Coffee Mug',
-   tags=['london mug', 'london christmas', 'regent street', 'oxford street', 'christmas lights', 'london souvenir', 'christmas mug', 'london gift', 'photo mug', 'coffee mug', 'west end', 'christmas 2026', 'london 2026'],
-   desc='Christmas in London 2026 on a mug: our own photos of the Regent Street angel lights, the Oxford Street lights at dusk and a garlanded Mayfair doorway, wrapped round an 11oz white glossy ceramic mug.\n\nDishwasher and microwave safe. Made to order and dispatched within a few days.'),
+   title='London Christmas Mug 2026, Regent Street Christmas Lights Photo Mug, London Souvenir Gift, 11oz Ceramic Coffee Mug',
+   tags=['london mug', 'london christmas', 'regent street', 'mayfair', 'christmas lights', 'london souvenir', 'christmas mug', 'london gift', 'photo mug', 'coffee mug', 'west end', 'christmas 2026', 'london 2026'],
+   desc='Christmas in London 2026 on a mug: our own photos of the Regent Street angel lights, Regent Street decked out on parade day and a garlanded Mayfair doorway, wrapped round an 11oz white glossy ceramic mug.\n\nDishwasher and microwave safe. Made to order and dispatched within a few days.'),
 }
 def pos(a): return {'area_width': a[0], 'area_height': a[1], 'width': a[0], 'height': a[1], 'top': 0, 'left': 0}
 
