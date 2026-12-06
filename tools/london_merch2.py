@@ -32,7 +32,7 @@ def fit(im, w, h, cy=0.5):
 def up(path, key, ct='image/png'):
     s3.upload_file(path, c['bucket'], key, ExtraArgs={'ContentType': ct}); return c['cdn'] + '/' + key
 
-WALL = ['0892b', '0892a', '0927a', '0927b', '0965p', '0967a', '0914b', '0925a', '0918b', '0923a']
+WALL = ['0892b', '0920p', '0927a', '0927b', '0965p', '0967a', '0914b', '0925a', '0918b', '0923a']
 
 def designs():
     night = img('0965p'); arc = img('0892b'); bld = img('0967a')
