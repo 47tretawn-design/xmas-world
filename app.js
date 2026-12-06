@@ -169,7 +169,7 @@ document.getElementById('share').onclick=function(){var d={title:'Xmas-world.com
 if(navigator.share){navigator.share(d).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url),'_blank')}};
 if(!document.body.dataset.nosnow)for(var i=0,n=innerWidth<600?22:40;i<n;i++){var s=document.createElement('div');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(6+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';s.style.fontSize=(8+Math.random()*14)+'px';s.style.opacity=(0.15+Math.random()*0.45).toFixed(2);document.body.appendChild(s);}
 (function(){var p=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('nav a').forEach(function(a){if(a.getAttribute('href')===p)a.classList.add('on')});
-var R={music:'music.html',comedy:'comedy.html',fireworks:'fireworks.html',world:'world.html',highstreet:'shop.html',luxury:'shop.html#luxury',windows:'shop.html#windows'},h=location.hash.slice(1);
+var R={music:'music.html',comedy:'comedy.html',fireworks:'fireworks.html',world:'world.html',highstreet:'shop.html',luxury:'shop.html#luxury',windows:'shop.html#windows',souvenirs:'shop.html#souvenirs',worldsouvenirs:'world.html#souvenirs'},h=location.hash.slice(1);
 if((p==='index.html')&&R[h])location.replace(R[h]);})();
 
 if(!document.getElementById('menubtn')){var mb=document.createElement('button');mb.id='menubtn';mb.setAttribute('aria-label','Menu');mb.textContent='☰';document.body.insertBefore(mb,document.body.firstChild);var sh=document.createElement('div');sh.id='navshade';document.body.appendChild(sh);}
