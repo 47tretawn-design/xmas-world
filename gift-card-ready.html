@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1e4d3a">
+<title>Your Xmas-world Gift Card</title>
+<meta name="description" content="Your Xmas-world gift card.">
+<link rel="canonical" href="https://www.xmas-world.com/gift-card-ready.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="stylesheet" href="style.css?v=7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Xmas-world.com">
+<meta property="og:url" content="https://www.xmas-world.com/gift-card-ready.html">
+<meta property="og:title" content="Your Xmas-world Gift Card">
+<meta property="og:description" content="Your Xmas-world gift card.">
+<meta property="og:image" content="https://amp-acc-f3a9e2da18fe-xmasworld-music-d558b1c9.cdn.ample.computer/og/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://amp-acc-f3a9e2da18fe-xmasworld-music-d558b1c9.cdn.ample.computer/og/og-image.jpg">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="subhead">
+<a class="logo" href="index.html">🎄 Xmas-world.com</a>
+<p>Your Xmas-world Gift Card</p>
+</header>
+<nav id="sitenav">
+<a class="navlogo" href="index.html">🎄 Xmas-world.com</a>
+<a href="index.html">🏠 Home</a>
+<a href="shop.html">🛍️ Shop</a>
+<a href="gifts.html">🎁 Gifts</a>
+<a href="gift-cards.html">🎟️ Gift Cards</a>
+<a href="fireworks.html">🎆 Fireworks</a>
+<a href="music.html">🎶 Music</a>
+<a href="comedy.html">😂 Comedy</a>
+<a href="world.html">🌍 Around the World</a>
+<a href="https://www.greetglobe.com/">🌍 Other Festivals</a>
+<span style="color:#ffd166;opacity:.8;font-size:.8rem;text-transform:uppercase;letter-spacing:1px;padding:14px 22px 4px;margin-top:6px;border-top:1px solid rgba(255,255,255,.2)">More</span>
+<a href="business.html">💼 For Business</a>
+<a href="merry-christmas-in-languages.html">🗣️ Merry Christmas in 24+ languages</a>
+<a href="faq.html">❓ FAQs</a>
+<a href="contact.html">✉️ Contact us</a>
+</nav>
+<style>
+.gc-wrap{max-width:1000px;margin:20px auto;padding:0 16px}
+.gc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:20px 0}
+.gc{border-radius:18px;padding:26px 20px;text-align:center;color:#fff;background:linear-gradient(135deg,#1e4d3a,#0f2a20);border:3px solid #e8c26a;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.gc .amt{font-size:52px;font-weight:800;color:#ffd166;margin:6px 0}
+.gc .btn-gc{display:inline-block;margin-top:12px;background:#c8102e;color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none}
+.gc-steps li{margin:6px 0}
+#card{width:100%;max-width:640px;aspect-ratio:1.6;margin:16px auto;border-radius:22px;background:linear-gradient(135deg,#7a0f25,#2b0510);border:6px solid #e8c26a;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;box-sizing:border-box}
+#card .v{font-size:64px;color:#ffd166;font-weight:800}#card .code{font-family:monospace;font-size:22px;background:rgba(255,255,255,.12);padding:6px 14px;border-radius:8px;margin-top:8px}
+@media print{body *{visibility:hidden}#card,#card *{visibility:visible}#card{position:absolute;top:0;left:0}}
+</style><section class="gc-wrap" style="text-align:center">
+<h1>🎉 Thank you! Here's your gift card</h1>
+<p>Add the name and a message, then print it or save it as a PDF.</p>
+<p><input id="to" placeholder="Who is it for?" style="padding:10px;border-radius:8px;width:260px"> <input id="msg" placeholder="Short message (optional)" style="padding:10px;border-radius:8px;width:260px"></p>
+<div id="card"><div style="font-size:22px">🎄 Xmas-world Gift Card</div><div id="toL" style="font-size:28px;margin-top:6px">For you</div><div class="v" id="val">£</div><div id="msgL" style="font-style:italic"></div><div class="code" id="code"></div><div style="font-size:14px;margin-top:10px;opacity:.85">Redeem at xmas-world.com · email hello@xmas-world.com with this code · valid 12 months</div></div>
+<p><button onclick="window.print()" class="btn-gc" style="border:0;cursor:pointer">🖨️ Print / Save as PDF</button></p>
+<p style="opacity:.8">Keep your Stripe receipt email too. Your code is printed on the card above.</p>
+<script>
+(function(){var q=new URLSearchParams(location.search),v=q.get('v')||'',s=q.get('sid')||'';
+document.getElementById('val').textContent='£'+v;
+document.getElementById('code').textContent=s?('XW-'+s.slice(-10).toUpperCase()):'Code: see your receipt';
+function up(){document.getElementById('toL').textContent=document.getElementById('to').value?('For '+document.getElementById('to').value):'For you';document.getElementById('msgL').textContent=document.getElementById('msg').value;}
+['to','msg'].forEach(function(i){document.getElementById(i).addEventListener('input',up)});})();
+</script>
+</section>
+<footer><div class="socials"><span>Follow Xmas-world</span><div><a href="https://www.instagram.com/xmasworld.uk/" target="_blank" rel="noopener" aria-label="Instagram – Xmas-world"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@xmasworld.uk" target="_blank" rel="noopener" aria-label="TikTok – Xmas-world"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 2h-3.4v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.4V6.6a4.5 4.5 0 0 1-4.4-4.6z"/></svg></a><a href="https://www.youtube.com/@xmasworlduk" target="_blank" rel="noopener" aria-label="YouTube – Xmas-world"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#0b1a12"/></svg></a><a href="https://www.pinterest.com/47tretawn/" target="_blank" rel="noopener" aria-label="Pinterest – Xmas-world"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.9-2.5.9 0 1.3.7 1.3 1.5 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.9 0-2.6-1.8-4.4-4.5-4.4-3 0-4.8 2.3-4.8 4.6 0 .9.4 1.9.8 2.4l.1.4-.3 1.1c0 .2-.2.2-.4.1-1.3-.6-2.1-2.5-2.1-4.1 0-3.3 2.4-6.4 7-6.4 3.7 0 6.5 2.6 6.5 6.1 0 3.7-2.3 6.6-5.5 6.6-1.1 0-2.1-.6-2.4-1.2l-.7 2.5c-.2 1-.9 2.2-1.4 2.9A10 10 0 1 0 12 2z"/></svg></a></div></div><button class="btn btn-gold share" id="share">🎄 Share Xmas-world.com</button><small><a href="faq.html">FAQs</a> · <a href="contact.html">Contact us</a> · <a href="privacy.html">Privacy</a><br>&copy; 2026 Xmas-world.com. All rights reserved. Music, artwork, video and site content may not be copied, downloaded or reused without permission.<br>Some links are affiliate links: as an Amazon Associate and Awin publisher we may earn a commission from qualifying purchases, at no extra cost to you.</small></footer>
+<script src="app.js?v=15"></script>
+<script>/* xw-stats */(function(){try{var u=new URL(location.href),s=u.searchParams.get('s')||u.searchParams.get('utm_source')||'';try{if(s)sessionStorage.setItem('xs',s);else s=sessionStorage.getItem('xs')||''}catch(e){}var H='https://rpr5g3ezdt9e.ample.run/h';function b(e,t){new Image().src=H+'?e='+e+'&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(document.referrer)+'&s='+encodeURIComponent(s)+'&t='+encodeURIComponent(t||'')+'&z='+Date.now()}b('view');document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a');if(!a)return;var h=a.href||'';if(/buy\.stripe\.com|etsy\.com|ebay\.|amazon\.|awin|distrokid|spotify|apple\.com|youtube\.com/i.test(h))b('click',h.slice(0,150))},true)}catch(e){}})();</script>
+<script>/* xw-hits: simple visit + buy-click counter */(function(){try{var H="https://ch4aygh2crb4.ample.run/h",q=new URLSearchParams(location.search),s=q.get("s")||q.get("utm_source")||"",ss;try{ss=sessionStorage;if(s)ss.setItem("xws",s);else s=ss.getItem("xws")||""}catch(e){}function send(e,t){var u=H+"?e="+e+"&p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer)+"&s="+encodeURIComponent(s)+"&t="+encodeURIComponent(t||"");if(navigator.sendBeacon)navigator.sendBeacon(u);else fetch(u,{mode:"no-cors",keepalive:true})}send("view");document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.href;if(/buy\.stripe\.com|etsy\.com|ebay\.|spotify|distrokid|amazon\.|awin/.test(h))send("click",h.slice(0,150))},true)}catch(e){}})();</script>
+</body>
+</html>
