@@ -186,3 +186,9 @@ var fc=document.getElementById('fcount');if(fc){var d=days(fc.dataset.date);fc.t
 document.querySelectorAll('.greet').forEach(function(b){b.onclick=function(){var t=b.dataset.g+' 💛 '+location.href;if(navigator.share){navigator.share({text:b.dataset.g,url:location.href}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}}});
 var hub=document.querySelector('.fests');if(hub){var ts=[].slice.call(hub.children);ts.forEach(function(t){var d=days(t.dataset.date);t.dataset.d=d;if(d<-8)t.classList.add('past');else if(d<=0)t.classList.add('now');else{var s=document.createElement('small');s.className='fd';s.textContent=d+' days to go';t.appendChild(s);}});
 ts.sort(function(a,b){var x=+a.dataset.d,y=+b.dataset.d;if(x<-8)x+=1e5;if(y<-8)y+=1e5;return x-y}).forEach(function(t){hub.appendChild(t)});}})();
+// Newsletter sign-up box (MailerLite, double opt-in) shown above the footer on every page.
+(function(){var f=document.querySelector('footer');if(!f||document.querySelector('.ml-embedded'))return;
+var w=document.createElement('section');w.className='newsletter-box';w.style.cssText='max-width:520px;margin:24px auto;padding:0 12px';
+w.innerHTML='<div class="ml-embedded" data-form="vdm3Sg"></div>';f.parentNode.insertBefore(w,f);
+(function(w,d,e,u,n,l,s){w[n]=w[n]||function(){(w[n].q=w[n].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,s=d.getElementsByTagName(e)[0],s.parentNode.insertBefore(l,s);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+ml('account','2851710');})();
