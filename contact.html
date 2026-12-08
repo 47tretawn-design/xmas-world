@@ -35,7 +35,7 @@
 <section class="wrap">
 <h1 class="pt">✉️ Contact us</h1>
 <p style="text-align:center">Questions, custom orders, business cards or a language we don't have yet? Send us a message and we'll reply within 1–2 working days. Quick answers are on the <a href="faq.html">FAQ page</a>.</p>
-<form class="cf" action="https://formsubmit.co/hello@xmas-world.com" method="POST">
+<form class="cf" id="cf" action="mailto:hello@xmas-world.com" method="POST">
 <input type="hidden" name="_subject" value="New message from xmas-world.com">
 <input type="hidden" name="_next" value="https://www.xmas-world.com/thanks.html">
 <input type="hidden" name="_template" value="table">
@@ -48,6 +48,7 @@
 <div class="row"><input type="checkbox" id="c" name="consent" value="yes" required><label for="c" style="margin:0;font-weight:normal">I agree that Xmas-world can use my name and email to reply to this message. See our <a href="privacy.html">privacy policy</a>.</label></div>
 <p style="text-align:center;margin-top:20px"><button class="btn btn-gold" type="submit">✉️ Send message</button></p>
 </form>
+<script>document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();var f=this;if(f._honey.value)return;var b='Name: '+f.name.value+'\nEmail: '+f.email.value+'\nTopic: '+f.topic.value+'\nOrder: '+(f.order.value||'-')+'\n\n'+f.message.value;location.href='mailto:hello@xmas-world.com?subject='+encodeURIComponent('Xmas-world: '+f.topic.value)+'&body='+encodeURIComponent(b);});</script>
 <p class="note" style="text-align:center;opacity:.85">Or email <a href="mailto:hello@xmas-world.com">hello@xmas-world.com</a></p>
 </section>
 
