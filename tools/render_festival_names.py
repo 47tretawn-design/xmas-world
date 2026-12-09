@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render festival name-greeting videos ("Eid Mubarak, AISHA!"), 720x1280, ~8 s.
 Usage: python3 render_festival_names.py FEST OUTDIR NAME [NAME ...]
-FEST: eid | val | lny. Output: OUTDIR/<prefix>_<name>.mp4 with prefix eidname / valname / lnyname.
+FEST: eid | ramadan | val | lny | reyes. Output: OUTDIR/<prefix>_<name>.mp4 (eidname / ramname / valname / lnyname / reyesname).
 Same pattern as render_santa_names.py: an animated background (festival_art.py, drawn in code,
 synthesised music) with "? ? ?" until 2.4 s, then a chime and the name reveal.
 Needs: Pillow, numpy, ffmpeg, Poppins-Bold.ttf (downloaded if missing)."""
@@ -20,6 +20,8 @@ DUR, FPS, W, H, REVEAL = 8.0, 30, 720, 1280, 2.4
 STYLE = {
     'eid': dict(prefix='eidname', greet='Eid Mubarak,', panel=(10, 26, 60, 235), line=(232, 190, 92), name=(250, 222, 150), pill=(196, 146, 52), tag='EID NAME OF THE DAY'),
     'val': dict(prefix='valname', greet="Happy Valentine's,", panel=(110, 8, 40, 235), line=(255, 205, 220), name=(255, 255, 255), pill=(225, 30, 80), tag='VALENTINE NAME OF THE DAY'),
+    'ramadan': dict(prefix='ramname', greet='Ramadan Mubarak,', panel=(8, 22, 58, 235), line=(232, 190, 92), name=(250, 222, 150), pill=(30, 110, 120), tag='RAMADAN NAME OF THE DAY'),
+    'reyes': dict(prefix='reyesname', greet='¡Felices Reyes,', panel=(40, 12, 80, 235), line=(255, 214, 100), name=(255, 226, 130), pill=(150, 40, 170), tag='NOMBRE DEL DÍA', q='¿Es TU nombre?', nxt=['¿El tuyo es el siguiente?', 'Escribe tu nombre abajo']),
     'lny': dict(prefix='lnyname', greet='Happy Lunar New Year,', panel=(96, 6, 14, 235), line=(245, 196, 70), name=(255, 214, 90), pill=(200, 20, 30), tag='LUCKY NAME OF THE DAY'),
 }
 
@@ -74,8 +76,8 @@ def make(fest, name, outdir):
     if not clean: return None
     key = clean.lower().replace(' ', '_')
     a, b = os.path.join(CACHE, f'{fest}_{key}_a.png'), os.path.join(CACHE, f'{fest}_{key}_b.png')
-    card(st, '? ? ?', ['Is it YOUR name?'], a)
-    card(st, clean.upper() + '!', ['Is YOUR name next?', 'Comment your name below'], b)
+    card(st, '? ? ?', [st.get('q', 'Is it YOUR name?')], a)
+    card(st, clean.upper() + '!', st.get('nxt', ['Is YOUR name next?', 'Comment your name below']), b)
     out = os.path.join(outdir, f"{st['prefix']}_{key}.mp4")
     subprocess.run([FFMPEG, '-y', '-loglevel', 'error', '-i', background(fest), '-i', a, '-i', b, '-f', 'lavfi', '-t', '1.6', '-i', 'sine=f=1568:d=1.6',
         '-filter_complex', f"[0:v][1:v]overlay=0:0:enable='lt(t,{REVEAL})'[v1];[v1][2:v]overlay=0:0:enable='gte(t,{REVEAL})',format=yuv420p[v];"

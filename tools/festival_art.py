@@ -160,6 +160,31 @@ def draw_bg(fest, t, W=720, H=1280, seed=7):
             b = max(0, math.sin(t * 2.6 + ph)); r = 2.4 * k
             d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 214, 90, int(230 * b)))
         return im.convert('RGB')
+    if fest == 'reyes':  # Three Kings: night sky, guiding star, three gold crowns (no figures)
+        im = gradient(W, H, (34, 14, 70), (90, 30, 120)).convert('RGBA'); d = ImageDraw.Draw(im)
+        for i in range(150):
+            x, y, ph = rnd.uniform(0, W), rnd.uniform(0, H * 0.85), rnd.uniform(0, 6.3)
+            b = 0.4 + 0.6 * (0.5 + 0.5 * math.sin(t * 2.4 + ph)); r = rnd.choice((1, 1, 1.5, 2.2)) * k
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 240, 200, int(255 * b)))
+        sx, sy = W * 0.5, H * 0.14
+        im.alpha_composite(glow(W, H, int(sx), int(sy), int(150 * k), (255, 220, 120), 110)); d = ImageDraw.Draw(im)
+        sr = (46 + 6 * math.sin(t * 3)) * k
+        pts = [(sx + (sr if j % 2 == 0 else sr * 0.4) * math.sin(j * math.pi / 5), sy - (sr if j % 2 == 0 else sr * 0.4) * math.cos(j * math.pi / 5)) for j in range(10)]
+        d.polygon(pts, fill=(255, 226, 130, 255))
+        for a in range(8):
+            ang = a * math.pi / 4 + t * 0.2; L = (90 + 20 * math.sin(t * 2 + a)) * k
+            d.line((sx, sy, sx + L * math.cos(ang), sy + L * math.sin(ang)), fill=(255, 226, 130, 120), width=int(3 * k))
+        for j, (cx, col) in enumerate(((W * 0.22, (240, 196, 70)), (W * 0.5, (255, 214, 100)), (W * 0.78, (230, 180, 60)))):
+            cy = H * 0.9 + 8 * k * math.sin(t * 1.4 + j); s = 70 * k
+            d.polygon([(cx - s, cy), (cx - s, cy - s * 0.9), (cx - s * 0.5, cy - s * 0.45), (cx, cy - s * 1.1), (cx + s * 0.5, cy - s * 0.45), (cx + s, cy - s * 0.9), (cx + s, cy)], fill=col + (255,))
+            d.rectangle((cx - s, cy - s * 0.12, cx + s, cy + s * 0.12), fill=(200, 140, 40, 255))
+            for gx, gc in ((-0.5, (200, 30, 60)), (0, (30, 120, 200)), (0.5, (40, 160, 90))):
+                d.ellipse((cx + gx * s - 9 * k, cy - s * 0.42 - 9 * k, cx + gx * s + 9 * k, cy - s * 0.42 + 9 * k), fill=gc + (255,))
+        for i in range(24):
+            x0, sp, ph = rnd.uniform(0, W), rnd.uniform(20, 50) * k, rnd.uniform(0, H)
+            y = H - ((t * sp + ph) % (H * 0.75)); x = x0 + 10 * k * math.sin(t + i); r = rnd.uniform(2, 5) * k
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 214, 120, 130))
+        return im.convert('RGB')
     raise ValueError(fest)
 
 # ---------- music ----------
@@ -207,6 +232,14 @@ def music(fest, seconds):
             y = _note(hz(m), 1.2, 'pluck', 0.22); _place(L if i % 2 else R, y, i * step); _place(R if i % 2 else L, y * 0.55, i * step + 0.02)
             if i % 4 == 0:
                 b = _note(hz(50), 0.6, 'bell', 0.05); _place(L, b, i * step); _place(R, b, i * step)
+    elif fest == 'reyes':  # bright festive bells, Spanish-style I-IV-V in D
+        prog = [(62, 66, 69), (67, 71, 74), (69, 73, 76), (62, 66, 69)]
+        step = 0.3
+        for i in range(int(seconds / step)):
+            ch = prog[(i // 6) % 4]; m = ch[[0, 1, 2, 1, 2, 0][i % 6]] + 12
+            y = _note(hz(m), 1.6, 'bell', 0.08); _place(L if i % 2 else R, y, i * step); _place(R if i % 2 else L, y * 0.6, i * step + 0.02)
+        for i in range(int(seconds / 1.8) + 1):
+            y = _note(hz(prog[i % 4][0] - 12), 2.0, 'pad', 0.04); _place(L, y, i * 1.8); _place(R, y, i * 1.8)
     fade = np.minimum(1, np.minimum(np.arange(n) / (SR * 0.3), (n - np.arange(n)) / (SR * 1.2)))
     out = np.stack([L * fade, R * fade], 1)
     out /= max(1e-6, np.abs(out).max() / 0.6)

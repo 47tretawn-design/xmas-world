@@ -44,7 +44,9 @@ def parse(fest, text, n):
         for w, c in LANGWORDS.items():
             if re.search(r'\b' + w + r'\b', text, re.I):
                 lang = c; body = re.sub(r'\b' + w + r'\b', '', text, flags=re.I); break
-    names = [x.strip(' .') for x in re.split(r'[,;\n/]|\band\b|&', body) if x.strip(' .')][:n]
+    body = re.sub(r'\b(ramadan|eid|design|cards?|language)\b', '', body, flags=re.I)
+    ST = ' .-\u2013\u2014:|()'
+    names = [x.strip(ST) for x in re.split(r'[,;\n/]|\band\b|&', body) if x.strip(ST)][:n]
     theme = 'ramadan' if (fest == 'eid' and re.search(r'ramadan', text, re.I)) else ('seollal' if (fest == 'lunar' and lang == 'ko') else fest)
     slug = f'{theme}_{lang}'
     if slug not in CARDS[fest]:
