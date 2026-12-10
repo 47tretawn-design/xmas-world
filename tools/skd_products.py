@@ -63,7 +63,7 @@ if step == 'list':
             lid = old[0]
         else:
             lid = ok(app.call(d, 'POST', f'/shops/{shop}/listings', data=form), 'create').json()['listing_id']
-        imgs = ok(app.call(d, 'GET', f'/shops/{shop}/listings/{lid}/images'), 'imgs').json().get('count', 0)
+        imgs = ok(app.call(d, 'GET', f'/listings/{lid}/images'), 'imgs').json().get('count', 0)
         for rank, n in ([] if imgs else list(enumerate(['listing_card_1.jpg', 'listing_card_2.jpg'], 1))):
             b = requests.get(RAW + 'skd_card/' + n, timeout=60).content
             ok(app.call(d, 'POST', f'/shops/{shop}/listings/{lid}/images', files={'image': (n, io.BytesIO(b), 'image/jpeg')}, data={'rank': rank}), 'image')
