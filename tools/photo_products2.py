@@ -1,5 +1,5 @@
 """Second batch of photo products from Urvesh's 10 Dec 2026 London photos (Soho neon, Chinatown lanterns,
-Christmas light arches): mugs, ornaments, A3 posters, kiss-cut stickers via Printful.
+Christmas lights): mugs, ornaments, A3 posters, kiss-cut stickers via Printful.
 Runs on srv_9c211adb with /srv/etsylister/venv/bin/python, next to photo_products.py.
 Usage: photo_products2.py files          -> make print files + a QA sheet of them (tmp/qa2.txt, base64)
        photo_products2.py mock [keys..]  -> Printful mockups for the print files, QA sheet of the mockups
@@ -30,22 +30,19 @@ def designs():
     s = pp.crop(soho, 1.0, 0.5, 0.42, 1.0).resize((1200, 1200), Image.LANCZOS); s.save(f'{OUT}/soho_neon_sticker.png')
     P.append(('soho_neon_sticker', STICK, 3.49, s, 'png'))
     K, pw, ph = poster_spec()
-    p = pp.crop(soho, pw / ph, 0.5, 0.45, 1.0).resize((pw, ph), Image.LANCZOS); p.save(f'{OUT}/soho_neon_poster.jpg', quality=93)
+    p = pp.crop(soho, pw / ph, 0.0, 0.45, 1.0).resize((pw, ph), Image.LANCZOS); p.save(f'{OUT}/soho_neon_poster.jpg', quality=93)
     P.append(('soho_neon_poster', K, 19.99, p, 'jpg'))
     lan = pp.pop(pp.photo(1349)); print('1349', lan.size)
     p = pp.crop(lan, pw / ph, 0.5, 0.5, 1.0).resize((pw, ph), Image.LANCZOS); p.save(f'{OUT}/ct_lantern_poster.jpg', quality=93)
     P.append(('ct_lantern_poster', K, 19.99, p, 'jpg'))
     lan2 = pp.pop(pp.photo(1350))
-    s = pp.crop(lan2, 1.0, 0.5, 0.14, 1.6).resize((1200, 1200), Image.LANCZOS); s.save(f'{OUT}/ct_lantern_sticker.png')
+    s = pp.crop(lan2, 1.0, 0.5, 0.0, 2.4).resize((1200, 1200), Image.LANCZOS); s.save(f'{OUT}/ct_lantern_sticker.png')
     P.append(('ct_lantern_sticker', STICK, 3.49, s, 'png'))
     xl = pp.pop(pp.photo(1305)); print('1305', xl.size)
     o = pp.crop(xl, 1.0, 0.5, 0.35, 1.0).resize((1800, 1800), Image.LANCZOS); o.save(f'{OUT}/xmas_lights_orn.png')
     P.append(('xmas_lights_orn', pp.ORN, 13.99, o, 'png'))
     m = pp.two_panel(pp.crop(xl, 1.0, 0.5, 0.35, 1.0)); m.save(f'{OUT}/xmas_lights_mug.png')
     P.append(('xmas_lights_mug', pp.MUG, 12.99, m, 'png'))
-    arch = pp.pop(pp.photo(1326)); print('1326', arch.size)
-    o = pp.crop(arch, 1.0, 0.5, 0.40, 1.0).resize((1800, 1800), Image.LANCZOS); o.save(f'{OUT}/arch_lights_orn.png')
-    P.append(('arch_lights_orn', pp.ORN, 13.99, o, 'png'))
     return P
 
 
