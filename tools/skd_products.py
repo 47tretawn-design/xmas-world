@@ -57,12 +57,18 @@ if step == 'list':
                 'tags': ','.join(['printable card', 'christmas card', 'london christmas', 'tower bridge', 'st katharine docks', 'london card', 'tall ship',
                                   'instant download', 'digital card', 'nautical christmas', 'print at home card', 'london gift', 'uk christmas card'])}
         if d.get('rp'): form['return_policy_id'] = d['rp']
-        lid = ok(app.call(d, 'POST', f'/shops/{shop}/listings', data=form), 'create').json()['listing_id']
-        for rank, n in enumerate(['listing_card_1.jpg', 'listing_card_2.jpg'], 1):
+        dr = ok(app.call(d, 'GET', f'/shops/{shop}/listings', params={'state': 'draft', 'limit': 100}), 'drafts').json()['results']
+        old = [x['listing_id'] for x in dr if x['title'].startswith('Printable Christmas Card - St Katharine Docks')]
+        if old:
+            lid = old[0]
+        else:
+            lid = ok(app.call(d, 'POST', f'/shops/{shop}/listings', data=form), 'create').json()['listing_id']
+        imgs = ok(app.call(d, 'GET', f'/shops/{shop}/listings/{lid}/images'), 'imgs').json().get('count', 0)
+        for rank, n in ([] if imgs else list(enumerate(['listing_card_1.jpg', 'listing_card_2.jpg'], 1))):
             b = requests.get(RAW + 'skd_card/' + n, timeout=60).content
             ok(app.call(d, 'POST', f'/shops/{shop}/listings/{lid}/images', files={'image': (n, io.BytesIO(b), 'image/jpeg')}, data={'rank': rank}), 'image')
         pdf = requests.get(RAW + 'skd_card/SKD_Christmas_Card_A4_printable.pdf', timeout=60).content
-        ok(app.call(d, 'POST', f'/shops/{shop}/listings/{lid}/files', files={'file': ('St_Katharine_Docks_Christmas_Card.pdf', io.BytesIO(pdf), 'application/pdf')}, data={'rank': 1}), 'file')
+        ok(app.call(d, 'POST', f'/shops/{shop}/listings/{lid}/files', files={'file': ('St_Katharine_Docks_Christmas_Card.pdf', io.BytesIO(pdf), 'application/pdf')}, data={'rank': 1, 'name': 'St_Katharine_Docks_Christmas_Card.pdf'}), 'file')
         ok(app.call(d, 'PATCH', f'/shops/{shop}/listings/{lid}', data={'state': 'active'}), 'publish')
         d = app.load(); d.setdefault('merch_done', {})['skd_card'] = lid; app.save(d); out['card'] = lid
     print('RESULT', json.dumps(out))
