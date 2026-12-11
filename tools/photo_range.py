@@ -76,7 +76,7 @@ if step == 'mock':
             s = spec(pk); w, h = s['pos']['width'], s['pos']['height']
             img = pp.crop(ims[ph], w / h, PHOTOS[ph]['cx'], PHOTOS[ph]['cy'], 1.0).resize((w, h), Image.LANCZOS)
             path = f'{OUT}/{ph}_{pk}.jpg'; img.save(path, quality=93)
-            url = pp.upload(f'merch/photo/{ph}_{pk}.jpg', path, 'image/jpeg')
+            url = pp.upload(f'merch/photo/{ph}_{pk}_v2.jpg', path, 'image/jpeg')
             mk = pp.mockups(s, url)
             res = json.load(open(DJ)); res[key] = {'file': url, 'mockups': mk, 'price': PROD[pk]['price'], 'cost': s['cost'],
                                                    'k': {kk: s[kk] for kk in ('prod', 'var', 'place', 'pos')}}

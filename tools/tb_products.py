@@ -35,7 +35,7 @@ if step == 'mock':
     K, pw, ph = pp2.poster_spec()
     p = pp.crop(im, pw / ph, 0.5, 0.5, 1.0).resize((pw, ph), Image.LANCZOS); p.save(f'{OUT}/tb_view_poster.jpg', quality=93)
     for key, k, ext in [('tb_view_mug', pp.MUG, 'png'), ('tb_view_poster', K, 'jpg')]:
-        url = pp.upload(f'merch/photo/{key}.{ext}', f'{OUT}/{key}.{ext}', 'image/png' if ext == 'png' else 'image/jpeg')
+        url = pp.upload(f'merch/photo/{key}_v2.{ext}', f'{OUT}/{key}.{ext}', 'image/png' if ext == 'png' else 'image/jpeg')
         mk = pp.mockups(k, url)
         res[key] = {'file': url, 'mockups': mk, 'price': P[key]['price'], 'k': {kk: k[kk] for kk in ('prod', 'var', 'place', 'pos')}}
         json.dump(res, open(DJ, 'w'), indent=1); print('MOCK', key, json.dumps(mk[:1]), flush=True)
