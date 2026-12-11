@@ -10,7 +10,7 @@ from PIL import Image
 RAW = 'https://raw.githubusercontent.com/47tretawn-design/xmas-world/main/social/'
 DJ = pp.BASE + '/designs.json'; OUT = pp.OUT; API = 'https://api.printful.com'
 PHOTOS = {
-    'tb': dict(file='skd_towerbridge_view.jpg', cx=0.5, cy=0.45, name='Tower Bridge at Christmas',
+    'tb': dict(file='skd_towerbridge_up.jpg', cx=0.5, cy=0.45, name='Tower Bridge at Christmas',
                what="Tower Bridge lit up at night, seen over the tall ship and Christmas market at St Katharine Docks, London",
                tags=['tower bridge', 'london gift', 'london souvenir', 'st katharine docks', 'london christmas', 'london lover gift']),
     'ship': dict(file='skd_ship_bridge_original.jpg', cx=0.56, cy=0.45, name='St Katharine Docks Tall Ship',

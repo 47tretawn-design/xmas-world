@@ -29,7 +29,7 @@ def ok(r, w):
 
 step = sys.argv[1]
 if step == 'mock':
-    im = pp.pop(Image.open(io.BytesIO(requests.get(RAW + 'skd_towerbridge_view.jpg', timeout=60).content)).convert('RGB'))
+    im = pp.pop(Image.open(io.BytesIO(requests.get(RAW + 'skd_towerbridge_up.jpg', timeout=60).content)).convert('RGB'))
     res = json.load(open(DJ))
     m = pp.two_panel(pp.crop(im, 1.0, 0.5, 0.42, 1.0), bg=(14, 14, 22)); m.save(f'{OUT}/tb_view_mug.png')
     K, pw, ph = pp2.poster_spec()
@@ -58,3 +58,18 @@ if step == 'list':
         d = app.load(); d.setdefault('merch_done', {})[mk] = lid
         d.setdefault('merch', {})[str(lid)] = {'kind': mk, 'variants': {'one': k['var']}, 'file': r['file'], 'place': k['place'], 'pos': k['pos'], 'price': p['price']}
         app.save(d); print('OK', key, lid, flush=True)
+
+if step == 'fix':
+    # replace images + print file on already-listed items after the rotation fix
+    d = app.load(); shop = d['shop_id']; R = json.load(open(DJ))
+    for key in P:
+        lid = d.get('merch_done', {}).get('photo_' + key)
+        if not lid: continue
+        r = R[key]
+        old = ok(app.call(d, 'GET', f'/listings/{lid}/images'), 'imgs').json()['results']
+        for rank, u in enumerate(r['mockups'][:6], 1):
+            b = requests.get(u, timeout=60).content
+            ok(app.call(d, 'POST', f'/shops/{shop}/listings/{lid}/images', files={'image': (f'{key}_v2_{rank}.jpg', io.BytesIO(b), 'image/jpeg')}, data={'rank': rank, 'overwrite': 'true'}), 'image')
+        for im in old:
+            app.call(d, 'DELETE', f"/shops/{shop}/listings/{lid}/images/{im['listing_image_id']}")
+        d = app.load(); d['merch'][str(lid)]['file'] = r['file']; app.save(d); print('FIXED', key, lid, len(old), flush=True)
