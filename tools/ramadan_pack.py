@@ -151,7 +151,7 @@ def build():
     g.save(f'{OUT}/img4.jpg', quality=88)
     print('built', pdf, len(pages), 'pages', os.path.getsize(pdf))
 
-TITLE = 'Ramadan Decorations Printable, Ramadan Kareem Banner, Eid Mubarak Banner, Kids Ramadan Countdown Calendar, Good Deeds Chart, Instant Download'
+TITLE = 'Ramadan Decorations Printable, Ramadan Kareem & Eid Mubarak Banner, Kids Ramadan Countdown, Good Deeds Chart, Instant Download'
 DESC = ("INSTANT DOWNLOAD - a printable Ramadan and Eid decorations pack for your home or classroom. Print at home on A4 and you're ready for Ramadan 2027 (expected to begin around 8 February, depending on the moon sighting).\n\n"
         "WHAT'S INCLUDED (one PDF, 9 A4 pages)\n"
         "- RAMADAN KAREEM banner: 16 pennants with crescent moon, lantern and star\n"
