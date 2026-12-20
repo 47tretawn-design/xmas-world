@@ -147,13 +147,19 @@ d.innerHTML='<h3>'+w[0]+'</h3><p>'+w[1]+'</p><div class="links"><a href="https:/
 var YT=function(q){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q)};
 var FW=[["Auckland","Sky Tower",13,[["▶ Watch live",YT("Auckland Sky Tower New Year fireworks live")]]],
 ["Sydney","Harbour Bridge & Opera House",11,[["▶ Official stream","https://sydneynewyearseve.com/live-stream"],["📺 ABC iview","https://iview.abc.net.au"]]],
+["Tokyo","Shibuya Crossing countdown",9,[["▶ Watch live",YT("Tokyo Shibuya New Year countdown live")]]],
 ["Hong Kong","Victoria Harbour",8,[["▶ Watch live",YT("Hong Kong New Year fireworks Victoria Harbour live")]]],
+["Singapore","Marina Bay",8,[["▶ Watch live",YT("Singapore Marina Bay New Year countdown fireworks live")]]],
+["Mumbai","Marine Drive & Gateway of India",5.5,[["▶ Watch live",YT("Mumbai New Year celebration live")]]],
 ["Dubai","Burj Khalifa",4,[["▶ Emaar live stream",YT("Burj Khalifa New Year fireworks live Emaar")]]],
 ["Paris","Champs-Élysées & Arc de Triomphe",1,[["▶ Watch live",YT("Paris New Year Champs Elysees fireworks live")]]],
 ["Berlin","Brandenburg Gate",1,[["▶ Watch live",YT("Berlin Brandenburg Gate New Year fireworks live")]]],
+["Lagos","Lagos New Year fireworks",1,[["▶ Watch live",YT("Lagos New Year fireworks live")]]],
 ["London","London Eye & Big Ben",0,[["📺 BBC iPlayer","https://www.bbc.co.uk/iplayer"],["ℹ️ Event info","https://www.london.gov.uk/events/london-new-years-eve-2026"]]],
+["Edinburgh","Hogmanay at Edinburgh Castle",0,[["▶ Watch live",YT("Edinburgh Hogmanay fireworks live")]]],
 ["Rio de Janeiro","Copacabana Beach",-3,[["▶ Watch live",YT("Copacabana New Year fireworks live")]]],
-["New York","Times Square Ball Drop",-5,[["▶ Official webcast","https://www.timessquarenyc.org/webcast"]]]];
+["New York","Times Square Ball Drop",-5,[["▶ Official webcast","https://www.timessquarenyc.org/webcast"]]],
+["Los Angeles","Grand Park countdown",-8,[["▶ Watch live",YT("Los Angeles New Year countdown live")]]]];
 function fwRender(){var now=new Date(),y=(now.getMonth()===0&&now.getDate()<=1)?now.getFullYear():now.getFullYear()+1,g=document.getElementById('fw'),h='';
 FW.forEach(function(c){var t=Date.UTC(y,0,1)-c[2]*36e5,dt=new Date(t),diff=t-now.getTime();
 var when=dt.toLocaleString([],{weekday:'short',hour:'2-digit',minute:'2-digit'});
