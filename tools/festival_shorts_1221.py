@@ -81,6 +81,9 @@ def V(n):
             m=Image.new('L',(900,h));ImageDraw.Draw(m).rounded_rectangle([0,0,899,h-1],36,fill=255);o=Image.new('RGBA',(1080,1920));o.paste(im,(90,300),m)
             a=layer([(f'Gift {no}','p',56,W),(t,'p',84,G)],300+h+150,NV);return np.where(a[...,3:]>0,a,np.array(o).astype(np.float32))
         return [(3,layer([('5 Eid gifts','p',110,G),('with THEIR name on','p',76,W),('Which one is yours?','p',60,W)],840,NV)),(2.8,pic(4642175136,1,'A gift sack')),(2.8,pic(4631602149,2,'A mug')),(2.8,pic(4641623184,3,'A cushion')),(2.8,pic(4636041410,4,'An ornament')),(2.8,pic(4630117344,5,'A card to print')),(3.6,layer([('1, 2, 3, 4 or 5?','p',88,G),('Eid is expected','p',58,W),('9 or 10 March','p',70,W),('greetmama.com','p',68,G)],840,NV))],Stars('star'),None,0,'eid27_five_gifts.mp4'
+    if n=='nam':
+        q=[('Hilal','هلال','crescent moon'),('Farah','فرح','joy'),('Badr','بدر','full moon'),('Bushra','بشرى','good news'),('Siraj','سراج','lamp'),('Hiba','هبة','gift')]
+        return [(3,layer([('Baby due in Ramadan?','p',74,W),('Which name','p',104,G),('would YOU pick?','p',84,W)],840,NV))]+[(2.4,layer([(a,'p',120,W),(b,'ara',150,G),(c,'p',62,W)],840,NV)) for a,b,c in q]+[(3.2,layer([('Comment your','p',76,G),('favourite','p',76,G),('All the names are at','p',50,W),('greetmama.com','p',68,G)],840,NV))],Stars('star'),None,0,'ramadan27_baby_names.mp4'
     if n=='mum':
         q=[('Hindi','माँ','dev','maa'),('Arabic','أمي','ara','OOM-mee (my mum)'),('Yoruba','Ìyá','lat','ee-YAH'),('Spanish','Mamá','lat','ma-MAH'),('Mandarin','妈妈','sc','MAH-ma'),('Welsh','Mam','lat','mam')]
         return [(3,layer([('What do YOU','p',76,W),('call your mum?','p',100,G)],820,RD))]+[(1.9,greet(*x,s=190,c=RD)) for x in q]+[(3.2,layer([('Comment yours!','p',80,G),('UK Mother’s Day','p',56,W),('Sunday 7 March','p',62,W),('greetglobe.com','p',68,G)],820,RD))],Stars('heart'),'val.ogg',29,'mum27_languages.mp4'
