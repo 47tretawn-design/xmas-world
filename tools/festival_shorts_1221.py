@@ -84,6 +84,12 @@ def V(n):
     if n=='nam':
         q=[('Hilal','هلال','crescent moon'),('Farah','فرح','joy'),('Badr','بدر','full moon'),('Bushra','بشرى','good news'),('Siraj','سراج','lamp'),('Hiba','هبة','gift')]
         return [(3,layer([('Baby due in Ramadan?','p',74,W),('Which name','p',104,G),('would YOU pick?','p',84,W)],840,NV))]+[(2.4,layer([(a,'p',120,W),(b,'ara',150,G),(c,'p',62,W)],840,NV)) for a,b,c in q]+[(3.2,layer([('Comment your','p',76,G),('favourite','p',76,G),('All the names are at','p',50,W),('greetmama.com','p',68,G)],840,NV))],Stars('star'),None,0,'ramadan27_baby_names.mp4'
+    if n=='jour':
+        import pypdfium2 as PF
+        D=PF.PdfDocument('gd/Ramadan-Good-Deeds-Journal-A4.pdf')
+        def pp(p,t):
+            im=D[p-1].render(scale=1.6).to_pil().convert('RGB').resize((820,1160),3);o=Image.new('RGBA',(1080,1920));o.paste(im,(130,190));a=layer([(t,'p',66,G)],1450,NV);return np.where(a[...,3:]>0,a,np.array(o).astype(np.float32))
+        return [(3,layer([('Can your child','p',84,W),('do 30 kind things','p',96,G),('this Ramadan?','p',84,W)],840,NV)),(2.6,pp(1,'A 59-page journal')),(2.8,pp(11,'One mission a day')),(2.6,pp(10,'Light a lantern each time')),(2.4,pp(45,'Colouring')),(2.4,pp(48,'Puzzles')),(2.4,pp(57,'And a star at the end')),(3.4,layer([('What is one kind thing','p',60,W),('your child did today?','p',60,W),('Tell me below','p',80,G),('greetmama.com','p',66,G)],840,NV))],Stars('star'),None,0,'ramadan27_good_deeds.mp4'
     if n=='mum':
         q=[('Hindi','माँ','dev','maa'),('Arabic','أمي','ara','OOM-mee (my mum)'),('Yoruba','Ìyá','lat','ee-YAH'),('Spanish','Mamá','lat','ma-MAH'),('Mandarin','妈妈','sc','MAH-ma'),('Welsh','Mam','lat','mam')]
         return [(3,layer([('What do YOU','p',76,W),('call your mum?','p',100,G)],820,RD))]+[(1.9,greet(*x,s=190,c=RD)) for x in q]+[(3.2,layer([('Comment yours!','p',80,G),('UK Mother’s Day','p',56,W),('Sunday 7 March','p',62,W),('greetglobe.com','p',68,G)],820,RD))],Stars('heart'),'val.ogg',29,'mum27_languages.mp4'
