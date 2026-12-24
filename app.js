@@ -77,9 +77,20 @@ A.addEventListener('play',function(){document.querySelectorAll('video,audio').fo
 document.addEventListener('play',function(e){document.querySelectorAll('video,audio').forEach(function(m){if(m!==e.target)m.pause();});if(e.target!==A)A.pause();},true);
 // Load other pages in place (instead of a full reload) so the music doesn't stop
 var cur=location.pathname;
+// Styling and scripts that belong to one page only: swapped with the page, or its layout breaks.
+var pageCss=[].slice.call(document.head.querySelectorAll('style'));
+function attrs(to,from){[].slice.call(to.attributes).forEach(function(a){to.removeAttribute(a.name)});[].slice.call(from.attributes).forEach(function(a){to.setAttribute(a.name,a.value)});}
+function runScripts(){[].slice.call(document.body.querySelectorAll('script')).forEach(function(o){var t=o.type;if(t&&!/javascript|module/.test(t))return;
+if(/app\.js/.test(o.getAttribute('src')||'')||/xw-stats|xw-hits|googletagmanager|gtag\('config'/.test(o.src+o.textContent))return;
+var n=document.createElement('script');attrs(n,o);if(o.src)n.async=false;n.textContent=o.textContent;o.parentNode.replaceChild(n,o);});}
 function go(url,push){fetch(url).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(html){var d=new DOMParser().parseFromString(html,'text/html');
-document.title=d.title;clearInterval(window.__cdT);clearInterval(window.__fwT);bar.remove();document.body.className=d.body.className;document.body.innerHTML=d.body.innerHTML;document.body.appendChild(bar);
-if(push)history.pushState({xw:1},'',url);cur=location.pathname;var h=location.hash&&document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView();else scrollTo(0,0);init();})
+if(!d.querySelector('script[src*="app.js"]'))throw 0; // redirect or stand-alone page: load it normally
+var news=document.getElementById('newsletter');
+document.title=d.title;clearInterval(window.__cdT);clearInterval(window.__fwT);bar.remove();
+pageCss.forEach(function(s){s.remove()});pageCss=[].slice.call(d.head.querySelectorAll('style')).map(function(s){return document.head.appendChild(document.importNode(s,true))});
+attrs(document.documentElement,d.documentElement);attrs(document.body,d.body);document.body.innerHTML=d.body.innerHTML;document.body.appendChild(bar);
+var ft=document.querySelector('footer');if(news&&ft&&!document.querySelector('.ml-embedded'))ft.parentNode.insertBefore(news,ft);
+if(push)history.pushState({xw:1},'',url);cur=location.pathname;var h=location.hash&&document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView();else scrollTo(0,0);runScripts();init();festivals();})
 .catch(function(){location.href=url});}
 document.addEventListener('click',function(e){if(X.i<0||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href]');
 if(!a||a.target||a.hasAttribute('download'))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||!/(\.html|\/)$/.test(u.pathname))return;
@@ -187,11 +198,12 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.bod
 init();
 
 // World festivals: countdowns, greeting share buttons, upcoming-first ordering on the hub
-(function(){function days(iso){var p=iso.split('-'),d=new Date(+p[0],p[1]-1,+p[2]),n=new Date();n.setHours(0,0,0,0);return Math.round((d-n)/864e5);}
+function festivals(){function days(iso){var p=iso.split('-'),d=new Date(+p[0],p[1]-1,+p[2]),n=new Date();n.setHours(0,0,0,0);return Math.round((d-n)/864e5);}
 var fc=document.getElementById('fcount');if(fc){var d=days(fc.dataset.date);fc.textContent=d>1?d+' days to go':d===1?'Tomorrow!':d>-8?'Happening now – celebrate with us!':'';}
 document.querySelectorAll('.greet').forEach(function(b){b.onclick=function(){var t=b.dataset.g+' 💛 '+location.href;if(navigator.share){navigator.share({text:b.dataset.g,url:location.href}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}}});
 var hub=document.querySelector('.fests');if(hub){var ts=[].slice.call(hub.children);ts.forEach(function(t){var d=days(t.dataset.date);t.dataset.d=d;if(d<-8)t.classList.add('past');else if(d<=0)t.classList.add('now');else{var s=document.createElement('small');s.className='fd';s.textContent=d+' days to go';t.appendChild(s);}});
-ts.sort(function(a,b){var x=+a.dataset.d,y=+b.dataset.d;if(x<-8)x+=1e5;if(y<-8)y+=1e5;return x-y}).forEach(function(t){hub.appendChild(t)});}})();
+ts.sort(function(a,b){var x=+a.dataset.d,y=+b.dataset.d;if(x<-8)x+=1e5;if(y<-8)y+=1e5;return x-y}).forEach(function(t){hub.appendChild(t)});}}
+festivals();
 // Newsletter sign-up box (MailerLite, double opt-in) shown above the footer on every page.
 (function(){var f=document.querySelector('footer');if(!f||document.querySelector('.ml-embedded'))return;
 var w=document.createElement('section');w.className='newsletter-box';w.id='newsletter';w.style.cssText='max-width:520px;margin:24px auto;padding:0 12px';
