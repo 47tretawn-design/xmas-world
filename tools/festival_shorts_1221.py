@@ -56,6 +56,11 @@ A=[chr(65+i) for i in range(26)];M=['Jan','Feb','Mar','Apr','May','Jun','Jul','A
 PL=['Art Gallery','Beach Walk','Cinema','Dance Class','Escape Room','Funfair','Gin Bar','Hot Choc Bar','Ice Rink','Jazz Club','Karaoke','London Eye','Museum','Night Bus','Old Bookshop','Pizza Place','Quiz Night','Rooftop','Sofa','Theatre','Under the Stars','Vineyard','Waterfall','Xmas Market','Yacht','Zoo']
 WH=['Your Crush','Your Best Friend','A Film Star','Your Mum','A Mystery Guest','A Puppy','Your Boss','A Royal','Your Ex','A Chef','Cupid','Your Soulmate']
 def V(n):
+    if n=='bef':  # 24 Dec 2026: what people say BEFORE midnight on New Year's Eve
+        q=[('German','Guten Rutsch!','lat','GOO-ten rootsh','“Have a good slide!”'),('Japanese','よいお年を','jp','yoy oh-TOH-shee oh','“Have a good New Year”'),('Russian','С наступающим!','lat','s nah-stoo-PAH-yoo-shim','“Happy coming New Year”')]
+        c=[(3,layer([('It’s not midnight yet!','p',84,G),('So what do people say','p',64,W),('instead of Happy New Year?','p',64,W)],820,NV))]+[(3,greet(a,b,k,d,150,NV,m)) for a,b,k,d,m in q]+[(3.5,layer([('What do YOU say?','p',84,G),('41 languages, and cards','p',56,W),('with THEIR name','p',56,W),('xmas-world.com','p',66,G)],820,NV))]
+        c=[(a,np.roll(b,360,0)) for a,b in c]  # keep the clock face visible
+        return c,foot([('1048',1,6),('1038',2.2,6),('1055',3.4,3.5)]),'g48.ogg',0,'ny27_before_midnight.mp4'
     if n=='ny': 
         q=[('Spanish','¡Feliz Año Nuevo!','lat','feh-LEES AH-nyoh NWEH-voh'),('French','Bonne année !','lat','bun ah-NAY'),('Hindi','नया साल मुबारक','dev','na-YAA saal mu-BAA-rak'),('Arabic','سنة جديدة سعيدة','ara','Sana jadida sa’ida'),('Japanese','あけましておめでとう','jp','a-ke-MA-shi-te o-me-de-TOH'),('Yoruba','Ẹ kú ọdún tuntun','lat','eh koo aw-DOON toon-TOON')]
         c=[(3,layer([('How do YOU say','p',70,W),('Happy New Year?','p',96,G)],820,NV))]+[(2,greet(*x,s=120)) for x in q]+[(3,layer([('Comment yours!','p',80,G),('Cards with THEIR name','p',56,W),('xmas-world.com','p',66,G)],820,NV))]
