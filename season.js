@@ -8,7 +8,7 @@ if(p>='2026-12-23')all('#instant-gifts a').forEach(function(a){if(/Song with the
 if(p<'2026-12-26'||p>='2027-11-01')return; // Christmas wording comes back from November
 var G='https://www.greetglobe.com/',T=[ // from, until, link, title, small text
 ['2026-12-26','2027-01-05','https://www.etsy.com/listing/4630117414','🎆 New Year card with their name','sent to you within 24 hours'],
-['2026-12-26','2027-01-05',G+'happy-new-year-in-different-languages.html','🌍 Happy New Year in 32 languages','with a card for each'],
+['2026-12-26','2027-01-05',G+'happy-new-year-in-different-languages.html','🌍 Happy New Year in 41 languages','with name cards to send'],
 ['2026-12-26','2027-01-10','2027.html','🔮 What will 2027 bring you?','free game'],
 ['2026-12-26','2027-01-07','orthodox-christmas.html','☦️ Orthodox Christmas','7 January'],
 ['2026-12-26','2027-02-06',G+'lunar-new-year.html','🧧 Lunar New Year','6 February'],
