@@ -97,6 +97,15 @@ D=[
  ['Many Nigerian Christians see in the new year at a Watch Night or crossover service in church on 31 December.','The holiday season is a time for travelling home, big family meals and parties. In Lagos it is known as Detty December.'],
  [('How do you say Happy New Year in Nigeria?','English is the official language, so “Happy New Year” is understood everywhere. In Yoruba it is “Ẹ kú ọdún tuntun”, in Hausa “Barka da sabuwar shekara”, in Igbo “Afọ ọhụrụ ọma” and in Pidgin “Happy New Year o!”')]),
 ]
+import sys;sys.path.insert(0,'tools')
+from newyear_langs_more import MORE
+D+=MORE
+_x={d[0]:d for d in D}
+_x['german'][10].append(('In Austria','Prosit Neujahr!','PROH-zit NOY-yar','Cheers to the New Year'))
+_x['german'][13].append(('How do you say Happy New Year in Austrian?','People in Austria speak German, so “Frohes neues Jahr” is right. “Prosit Neujahr!” is a favourite toast at midnight, and “Guten Rutsch” is said beforehand.'))
+_x['arabic'][10].insert(1,('In Egypt','كل سنة وأنت طيب','Kull sana winta tayyib','Said to a man; to a woman, “winti tayyiba”'))
+_x['arabic'][13].append(('How do you say Happy New Year in Egyptian Arabic?','In Egypt people say “Kull sana winta tayyib” to a man and “Kull sana winti tayyiba” to a woman. It wishes someone well every year.'))
+_x['french'][13].append(('How do you say Happy New Year in Canadian French?','It is the same as in France: “Bonne année”. In Quebec you will also hear “Bonne et heureuse année”.'))
 STYLE='<style>.ny-t{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;text-align:left}.ny-t td,.ny-t th{padding:12px;border-bottom:1px solid #2a5a7a;vertical-align:top}.ny-t th{color:#ffd166}.ny-t b{font-size:1.15rem;color:#fff}.ny-t a{color:#ffd166}.ny-t small{opacity:.85}</style>'
 def head(t,title,desc,fn,faq,crumb):
     ld=[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]},
@@ -126,7 +135,7 @@ for slug,name,flag,lt,rtl,g,rom,say,card,cl,rows,msg,cust,qa,*_ in D:
     base=[(f'How do you say Happy New Year in {short}?',(qa[0][1] if ng else f'Happy New Year in {name} is “{gg}”'+(f' ({rom})' if rom else '')+f', pronounced {say}.'))]
     faq=base+[q for q in qa if q[0]!=base[0][0]]
     if card: faq.append((f'Can I send a New Year card in {cl}?',f'Yes. Our printable {cl} New Year card has the greeting and any name you choose. You type the name on Etsy and we send the card file to your Etsy messages within 24 hours, to print at home or send by phone.'))
-    cta=(f'<div class="mc-cta"><a class="btn btn-gold" href="{CARD(card)}" target="_blank" rel="noopener">💌 Put their name on {'an' if cl[0] in 'AEIO' else 'a'} {cl} New Year card, £1.99 + VAT</a><p>We send it within 24 hours, so there’s still time for New Year. Print it at home or send it by phone.</p></div>' if card else
+    cta=(f'<div class="mc-cta"><a class="btn btn-gold" href="{CARD(card)}" target="_blank" rel="noopener">💌 Put their name on {'an' if cl[0] in 'AEIO' or cl=='Urdu' else 'a'} {cl} New Year card, £1.99 + VAT</a><p>We send it within 24 hours, so there’s still time for New Year. Print it at home or send it by phone.</p></div>' if card else
          {'korean':f'<div class="mc-cta"><a class="btn btn-gold" href="https://www.greetglobe.com/korean-new-year-seollal-card.html" target="_blank" rel="noopener">💌 See our Korean Seollal card with their name</a><p>For Lunar New Year, 7 February 2027.</p></div>',
           'russian':f'<div class="mc-cta"><a class="btn btn-gold" href="{CARD(4643472871)}" target="_blank" rel="noopener">💌 See our Russian Old New Year card with their name</a><p>For the Old New Year on 14 January. Sent to you within 24 hours.</p></div>'}[slug])
     main=f'''<section class="mc-hero">
@@ -160,7 +169,7 @@ for slug,name,flag,lt,rtl,g,rom,say,card,cl,rows,msg,cust,qa,*_ in D:
 # hub
 G=open('../greetglobe/happy-new-year-in-different-languages.html',encoding='utf-8').read()
 L=re.findall(r'<li><b>([^<]+)</b>: <b style="font-size:1.2em">([^<]+)</b>(?:<br><i>(.*?)</i>)?(.*?)</li>',G,re.S)
-own={d[1].split(' (')[0]:d[0] for d in D};own['Filipino']='tagalog';own['Chinese (Mandarin)']='chinese';own['Yoruba']='nigeria'
+own={d[1].split(' (')[0]:d[0] for d in D};own['Filipino']='tagalog';own['Chinese (Mandarin)']='chinese';own['Yoruba']='nigeria';own['Scottish Gaelic (Hogmanay)']='scottish-gaelic'
 rows=[]
 for l,g,s,rest in sorted(L,key=lambda x:x[0]):
     c=re.search(r'listing/(\d+)',rest);s=re.sub(r'<[^>]+>','',s).split(' · ')[0]
@@ -187,7 +196,7 @@ open(fn,'w',encoding='utf-8').write(assemble(head(T,title,desc,fn,faq,'Happy New
 import glob
 for f in glob.glob('merry-christmas-in-*.html'):
     s=open(f,encoding='utf-8').read();k=f[19:-5]
-    if 'happy-new-year-in-' in s: continue
+    s=re.sub(r'<p style="text-align:center;margin-top:14px"><a href="happy-new-year-in-.*?</p>\n','',s)
     m={'yoruba':'nigeria','igbo':'nigeria','hausa':'nigeria','pidgin':'nigeria'}.get(k,k)
     has=any(d[0]==m for d in D);tgt=f'happy-new-year-in-{m if has else "languages"}.html'
     lab={'nigeria':'Happy New Year in Nigeria: Yoruba, Igbo, Hausa and Pidgin'}.get(m,f'How to say Happy New Year in {[d[1] for d in D if d[0]==m][0]}' if has else 'Happy New Year in 41 languages')
@@ -201,3 +210,11 @@ s=re.sub(r'(merry-christmas-in-[a-z]+\.html</loc><lastmod>)[^<]*',r'\g<1>2026-12
 s=open('index.html',encoding='utf-8').read()
 if 'happy-new-year-in-languages.html' not in s:
     a=re.search(r'<a href="https://www\.greetglobe\.com/happy-new-year-in-different-languages\.html"[^>]*>',s);s=s.replace(a[0],'<a href="happy-new-year-in-languages.html" style="color:#ffd166;font-weight:bold">',1);open('index.html','w',encoding='utf-8').write(s)
+# 25 Dec 2026 to 5 Jan 2027: the gold button on the Merry Christmas pages offers the New Year card instead (reverts by itself)
+KEEP={'russian','serbian','amharic'}  # Christmas is on 7 January there, so the Christmas card still sells
+N={d[0]:[d[8],d[9]] for d in D if d[8]};N['yoruba']=N.pop('nigeria');N['swahili']=[4644492397,'Swahili']
+js="(function(){var n=new Date();if(/happy-new-year-in-/.test(location.pathname)&&n>=new Date(2026,11,31)){var q=document.querySelector('.mc-cta p');if(q&&/still time/.test(q.textContent))q.textContent='We send it to you within 24 hours. Print it at home or send it by phone.';return}var a=new Date(2026,11,25),b=new Date(2027,0,6);if(n<a||n>=b)return;var N="+json.dumps(N,separators=(',',':'))+",K="+json.dumps(sorted(KEEP))+",m=location.pathname.match(/merry-christmas-in-([a-z-]+)/);if(!m||K.indexOf(m[1])>=0)return;var c=N[m[1]]||[4630117414,''],e=document.querySelector('.mc-cta');if(!e)return;var l=e.querySelector('a'),p=e.querySelector('p');l.href='https://www.etsy.com/listing/'+c[0]+'?utm_source=xmasworld&utm_medium=site&utm_campaign=newyear27';l.textContent='🎆 Next up: a New Year card with their name'+(c[1]?' in '+c[1]:'')+', £1.99 + VAT';if(p)p.textContent='Sent to you within 24 hours, so there is time before New Year. Print it at home or send it by phone.';})();\n"
+open('nycta.js','w',encoding='utf-8').write(js)
+for f in glob.glob('merry-christmas-in-*.html'):
+    s=open(f,encoding='utf-8').read()
+    if 'nycta.js' not in s: open(f,'w',encoding='utf-8').write(s.replace('</body>','<script src="nycta.js"></script>\n</body>',1))
