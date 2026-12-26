@@ -66,7 +66,7 @@ D=[
  ('Szczęśliwego Nowego Roku dla Ciebie i Twojej rodziny!','Happy New Year to you and your family!'),
  ['New Year’s Eve is called Sylwester. People go to balls, house parties and open-air concerts.','The days after Christmas and at New Year are a time for sending wishes to family and friends, wherever they live.'],
  [('How do you pronounce Szczęśliwego Nowego Roku?','Say “shchen-shlee-VEH-goh noh-VEH-goh ROH-koo”. The start is like the “sh-ch” in “fresh cheese”.')]),
-('russian','Russian','🎄','ru',0,'С Новым годом!','S Novym godom','s NOH-vym GOH-dum',0,'Russian',
+('russian','Russian','🎄','ru',0,'С Новым годом!','S Novym godom','s NOH-vym GOH-dum',4648885047,'Russian',
  [('Before midnight','С наступающим!','S nastupayushchim (s nah-stoo-PAH-yoo-shim)','Happy coming New Year'),('To reply','И вас тоже!','I vas tozhe (ee vahss TOH-zheh)','You too')],
  ('С Новым годом! Счастья и здоровья!','Happy New Year! Happiness and health!'),
  ['New Year is the biggest family holiday of the winter in Russian-speaking homes, with a tree, presents and Olivier salad.','Many families also mark the Old New Year on 14 January, which comes from the older Julian calendar.'],
@@ -141,6 +141,7 @@ for slug,name,flag,lt,rtl,g,rom,say,card,cl,rows,msg,cust,qa,*_ in D:
     cta=(f'<div class="mc-cta">{pic(card,E(cl)+" New Year card")}<a class="btn btn-gold" href="{CARD(card)}" target="_blank" rel="noopener">💌 Put their name on {'an' if cl[0] in 'AEIO' or cl=='Urdu' else 'a'} {cl} New Year card, £1.99 + VAT</a><p>We send it within 24 hours, so there’s still time for New Year. Print it at home or send it by phone.</p></div>' if card else
          {'korean':f'<div class="mc-cta">{pic(4632233617,"Korean Seollal card","https://www.greetglobe.com/korean-new-year-seollal-card.html")}<a class="btn btn-gold" href="https://www.greetglobe.com/korean-new-year-seollal-card.html" target="_blank" rel="noopener">💌 See our Korean Seollal card with their name</a><p>For Lunar New Year, 7 February 2027.</p></div>',
           'russian':f'<div class="mc-cta">{pic(4643472871,"Russian Old New Year card")}<a class="btn btn-gold" href="{CARD(4643472871)}" target="_blank" rel="noopener">💌 See our Russian Old New Year card with their name</a><p>For the Old New Year on 14 January. Sent to you within 24 hours.</p></div>'}[slug])
+    if slug=='russian': cta=cta[:-6]+f'<p><a href="{CARD(4643472871)}" target="_blank" rel="noopener" style="color:#ffd166">Celebrating the Old New Year on 14 January? See that card →</a></p></div>'
     main=f'''<section class="mc-hero">
 <h1 class="pt">{flag} How to say Happy New Year in {E(short)}</h1>
 <div class="mc-box"><div class="mc-row"><h3>{'Happy New Year in Yoruba' if ng else 'Happy New Year in '+E(name)}</h3><div class="n" lang="{lt}"{dirn}>{E(g)}</div>{f'<div class="mc-tr">{E(rom)}</div>' if rom and not ng else ''}<div class="mc-say">Say it: <b>{E(say)}</b></div></div></div>
