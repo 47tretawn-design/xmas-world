@@ -127,6 +127,7 @@ def assemble(t,main):
     return t[:a]+main+'\n'+t[b:]
 def faqhtml(f): return '<section>\n<h2>❓ Questions people ask</h2>\n<div class="faq">'+''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in f)+'</div>\n</section>'
 def chips(skip): return '<section>\n<h2>🌍 Happy New Year in other languages</h2>\n<div class="chips">'+''.join(f'<a href="happy-new-year-in-{d[0]}.html">{E(d[1])}</a>' for d in D if d[0]!=skip)+'</div>\n<p class="soon" style="margin-top:20px"><a href="happy-new-year-in-languages.html">← Happy New Year in all languages</a></p>\n</section>'
+EXTRA_FAQ={'hindi': [('Happy New Year Hindi mein kaise likhte hain?', 'Write “नया साल मुबारक” or, more formally, “नव वर्ष की शुभकामनाएँ”. Many people also simply write “हैप्पी न्यू ईयर”, which is Happy New Year in Hindi letters.')], 'german': [('Is it Frohe Silvester or Frohes neues Jahr?', 'Silvester is New Year’s Eve, 31 December. For that evening people usually say “Guten Rutsch” or “Schönen Silvesterabend”. From midnight it is “Frohes neues Jahr”.')]}
 files=[]
 for slug,name,flag,lt,rtl,g,rom,say,card,cl,rows,msg,cust,qa,*_ in D:
     ng=slug=='nigeria';short='Nigeria' if ng else name;fn=f'happy-new-year-in-{slug}.html';dirn=' dir="rtl"' if rtl else ''
@@ -137,6 +138,7 @@ for slug,name,flag,lt,rtl,g,rom,say,card,cl,rows,msg,cust,qa,*_ in D:
           f'How to say Happy New Year in {name}: {gg}'+(f' ({rom})' if rom else '')+f'. How to say it, how to reply, and a message to copy.')
     base=[(f'How do you say Happy New Year in {short}?',(qa[0][1] if ng else f'Happy New Year in {name} is “{gg}”'+(f' ({rom})' if rom else '')+f', pronounced {say}.'))]
     faq=base+[q for q in qa if q[0]!=base[0][0]]
+    faq+=EXTRA_FAQ.get(slug,[])
     if card: faq.append((f'Can I send a New Year card in {cl}?',f'Yes. Our printable {cl} New Year card has the greeting and any name you choose. You type the name on Etsy and we send the card file to your Etsy messages within 24 hours, to print at home or send by phone.'))
     cta=(f'<div class="mc-cta">{pic(card,E(cl)+" New Year card")}<a class="btn btn-gold" href="{CARD(card)}" target="_blank" rel="noopener">💌 Put their name on {'an' if cl[0] in 'AEIO' or cl=='Urdu' else 'a'} {cl} New Year card, £1.99 + VAT</a><p>We send it within 24 hours, so there’s still time for New Year. Print it at home or send it by phone.</p></div>' if card else
          {'korean':f'<div class="mc-cta">{pic(4632233617,"Korean Seollal card","https://www.greetglobe.com/korean-new-year-seollal-card.html")}<a class="btn btn-gold" href="https://www.greetglobe.com/korean-new-year-seollal-card.html" target="_blank" rel="noopener">💌 See our Korean Seollal card with their name</a><p>For Lunar New Year, 7 February 2027.</p></div>',
