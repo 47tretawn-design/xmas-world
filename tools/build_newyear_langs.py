@@ -225,3 +225,10 @@ open('nycta.js','w',encoding='utf-8').write(js)
 for f in glob.glob('merry-christmas-in-*.html'):
     s=open(f,encoding='utf-8').read()
     if 'nycta.js' not in s: open(f,'w',encoding='utf-8').write(s.replace('</body>','<script src="nycta.js"></script>\n</body>',1))
+
+# share picture = the page's own card (Facebook, WhatsApp), not the Christmas tree
+import glob as _g
+for _f in _g.glob('happy-new-year-in-*.html'):
+    _t=open(_f,encoding='utf-8').read();_m=re.search(r'class="nyc"[^>]*><img src="(https://i\.etsystatic\.com/[^"]+)"',_t)
+    _i=(_m[1] if _m else 'https://i.etsystatic.com/69360999/r/il/'+json.load(open('tools/ny_card_imgs.json'))['4630117414']+'.jpg').replace('il_570xN','il_1080xN')
+    open(_f,'w',encoding='utf-8').write(re.sub(r'(property="og:image" content=")[^"]*',lambda k:k[1]+_i,_t))
