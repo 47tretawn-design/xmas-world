@@ -6,7 +6,7 @@ P={'arabic-eid-mubarak-card':[('4630118606','f096eb/9054037798/il_570xN.90540377
 'chinese-new-year-card-2027':[('4630107931','4692e7/9101846687/il_570xN.9101846687_3geb.jpg','Chinese New Year card')],
 'hindi-mothers-day-card':[('4636036501','25a079/9009561898/il_570xN.9009561898_5v2s.jpg','Hindi Mother’s Day card')],
 'indian-language-birthday-card':[('4630120068','6e603a/9054037244/il_570xN.9054037244_1npy.jpg','Hindi birthday card'),('4630119650','8d6abc/9101843859/il_570xN.9101843859_l6cj.jpg','Punjabi birthday card'),('4630119764','d8880d/9101844785/il_570xN.9101844785_ggqw.jpg','Gujarati birthday card'),('4630109895','5e0022/9101845497/il_570xN.9101845497_az29.jpg','Tamil birthday card')],
-'korean-new-year-seollal-card':[('4632233617','a46450/9028538743/il_570xN.9028538743_c2y4.jpg','Korean Seollal card')],
+'korean-new-year-seollal-card':[('4632233617','42e8e4/9108472300/il_570xN.9108472300_pbva.jpg','Korean Seollal card')],
 'spanish-mothers-day-card':[('4636036541','098901/9009562114/il_570xN.9009562114_ksof.jpg','Spanish Mother’s Day card')],
 'urdu-eid-mubarak-card':[('4636036435','45baed/9057379783/il_570xN.9057379783_8uh4.jpg','Urdu Eid card')],
 'valentines-card-french-spanish-german':[('4630118826','eb2745/9101853037/il_570xN.9101853037_j96l.jpg','French Valentine’s card'),('4630108861','15b3de/9101852701/il_570xN.9101852701_4dei.jpg','Spanish Valentine’s card'),('4630118860','d40386/9054039658/il_570xN.9054039658_t927.jpg','German Valentine’s card')],
